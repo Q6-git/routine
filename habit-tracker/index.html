@@ -168,13 +168,15 @@ textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; borde
 .howto { font-size: 0.82rem; color: var(--fg); background: var(--off); border-radius: 8px; padding: 8px 10px; }
 .iconbtn { border: none; background: none; color: var(--muted); padding: 2px 6px; font-size: 0.9rem; }
 .sets { display: flex; flex-direction: column; gap: 6px; }
-.set { display: grid; grid-template-columns: 1.2em minmax(0, 1fr) minmax(0, 0.8fr) auto 40px; gap: 6px; align-items: center; }
+.set { display: grid; grid-template-columns: 1.1em minmax(0, 1fr) minmax(0, 0.8fr) auto 38px; gap: 5px; align-items: center; }
+@media (max-width: 380px) { .ex { padding: 10px; } #sessionPanel { padding: 12px; } .rir { grid-template-columns: repeat(3, 28px); } }
 .set.bw { grid-template-columns: 1.2em minmax(0, 1fr) auto 40px; }
 .set.hdr { font-size: 0.7rem; color: var(--muted); }
 .set.hdr span:nth-last-child(2) { white-space: pre; font-family: var(--font-data); padding-left: 8px; }
 .set .idx { font-size: 0.75rem; color: var(--muted); text-align: center; }
 .field { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 0; }
-.field input { width: 100%; min-width: 0; border: none; background: none; padding: 8px; text-align: center; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.field input { width: 100%; min-width: 0; border: none; background: none; padding: 8px 2px; text-align: center; -moz-appearance: textfield; appearance: textfield; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.field input::-webkit-outer-spin-button, .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .field span { font-size: 0.75rem; color: var(--muted); padding-right: 8px; }
 .rir { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; }
 .rir button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; height: 34px; font-family: var(--font-data); font-size: 0.85rem; }
@@ -929,6 +931,7 @@ function route() {
   $("viewHabits").hidden = view !== "habits"; $("viewWorkout").hidden = view !== "workout";
   $("tabHabits").setAttribute("aria-current", view === "habits" ? "page" : "false");
   $("tabWorkout").setAttribute("aria-current", view === "workout" ? "page" : "false");
+  if (view === "habits") renderHabits(); else renderWorkout();
 }
 window.addEventListener("hashchange", route);
 $("prevBtn").addEventListener("click", () => goTo(addDays(selKey, -1)));
