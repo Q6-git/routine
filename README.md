@@ -39,7 +39,7 @@
 ### 다음에 할 일
 
 - `routine` 저장소에 PWA로 직접 개발 (바닐라 JS + Web Components, product-builder-lecture와 같은 스택)
-- AI PT 앱 (횟수·중량 기록, 코칭, 부상 이력 반영) — 별도 프로젝트
+- AI PT: 운동 탭으로 v1 완료 (아래)
 - v2: 캘린더 연동으로 계획 대비 실행률
 
 ## AI PT (운동 탭, v1)
