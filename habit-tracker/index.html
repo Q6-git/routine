@@ -1,0 +1,433 @@
+<title>하루 여섯 칸</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column read top to bottom at 22:00 on a phone — sober counter, if-then plan, tonight's six boxes, then the week and the 8-week grid. */
+:root {
+  --bg: #F2F4F7;
+  --surface: #FFFFFF;
+  --fg: #1A2231;
+  --muted: #5D6777;
+  --line: #DCE1E9;
+  --accent: #2C7A6A;
+  --accent-soft: #DDEFEA;
+  --accent-fg: #FFFFFF;
+  --warn: #B6531A;
+  --warn-soft: #FBE9DD;
+  --off: #E7EAF0;
+  --font-display: "Gowun Batang", "Noto Serif KR", serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151D; --surface: #19202B; --fg: #E5E9EF; --muted: #98A2B3; --line: #2A3341;
+    --accent: #5EC2A9; --accent-soft: #1D3833; --accent-fg: #0E1A17; --warn: #F2924F; --warn-soft: #3A2619; --off: #222A36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151D; --surface: #19202B; --fg: #E5E9EF; --muted: #98A2B3; --line: #2A3341;
+  --accent: #5EC2A9; --accent-soft: #1D3833; --accent-fg: #0E1A17; --warn: #F2924F; --warn-soft: #3A2619; --off: #222A36;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.1rem; }
+.label { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.datebar { display: flex; align-items: center; gap: 8px; }
+.datebar button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 1.1rem; }
+.datebar button:disabled { opacity: 0.35; cursor: default; }
+#dateLabel { flex: 1; font-weight: 600; font-size: 1.05rem; }
+#todayBtn { width: auto; padding: 0 12px; font-size: 0.85rem; }
+
+/* sober hero */
+.sober { background: var(--accent-soft); border-color: transparent; }
+.sober-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sober-count { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-weight: 700; }
+.sober-unit { font-size: 1.05rem; font-weight: 600; }
+.sober-since { color: var(--muted); font-size: 0.85rem; width: 100%; }
+.strip { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; }
+.strip i { aspect-ratio: 1; border-radius: 3px; background: var(--off); display: block; max-width: 100%; }
+.strip i.sober { background: var(--accent); }
+.strip i.drank { background: var(--warn); }
+.strip i.today { outline: 2px solid var(--fg); outline-offset: 1px; }
+.strip-legend { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+.plan { display: flex; gap: 10px; align-items: flex-start; border-top: 1px dashed var(--accent); padding-top: 12px; }
+.plan p { margin: 0; flex: 1; min-width: 0; font-weight: 500; }
+.plan .label { color: var(--accent); display: block; margin-bottom: 2px; }
+.linkbtn { background: none; border: none; color: var(--accent); font-size: 0.85rem; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+.plan-edit { display: flex; gap: 8px; }
+.plan-edit input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.plan-edit button { border: none; border-radius: 8px; background: var(--accent); color: var(--accent-fg); padding: 0 14px; font-weight: 600; }
+
+/* warnings */
+.warn { background: var(--warn-soft); color: var(--fg); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; border-left: 4px solid var(--warn); }
+.warn strong { color: var(--warn); }
+
+/* checklist */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-align: left; width: 100%; }
+.row .box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; color: var(--accent-fg); }
+.row[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.row[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
+.row .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.row .name { font-weight: 600; }
+.row .min { font-size: 0.8rem; color: var(--muted); }
+.row .when { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.drink { flex-direction: column; align-items: stretch; cursor: default; }
+.drink-head { display: flex; align-items: center; gap: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px; font-weight: 600; }
+.seg button[aria-pressed="true"].ok { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.seg button[aria-pressed="true"].no { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.causes { display: flex; flex-wrap: wrap; gap: 6px; }
+.causes .label { width: 100%; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 0.85rem; }
+.chip[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.review { display: flex; flex-direction: column; gap: 8px; }
+.review label { font-size: 0.85rem; font-weight: 600; }
+.review textarea { font: inherit; width: 100%; min-height: 56px; resize: vertical; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.status { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+.status.err { color: var(--warn); }
+
+/* week */
+.week { display: flex; flex-direction: column; gap: 8px; }
+.wrow { display: grid; grid-template-columns: 9.5em 1fr 3.2em; gap: 10px; align-items: center; font-size: 0.88rem; }
+.bar { height: 8px; border-radius: 99px; background: var(--off); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.wrow .num { text-align: right; color: var(--muted); font-size: 0.82rem; }
+
+/* heatmap */
+.heat-wrap { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+.heat-days { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; color: var(--muted); }
+.heat-days span { display: flex; align-items: center; }
+.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.heat i { display: block; aspect-ratio: 1; border-radius: 4px; background: var(--off); max-width: 100%; }
+.heat i[data-l="1"] { background: color-mix(in srgb, var(--accent) 22%, var(--off)); }
+.heat i[data-l="2"] { background: color-mix(in srgb, var(--accent) 45%, var(--off)); }
+.heat i[data-l="3"] { background: color-mix(in srgb, var(--accent) 72%, var(--off)); }
+.heat i[data-l="4"] { background: var(--accent); }
+.heat i.future { background: transparent; border: 1px dashed var(--line); }
+.heat i.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+.legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 0.72rem; color: var(--muted); }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; background: var(--off); }
+.checkpoint { font-size: 0.88rem; color: var(--muted); }
+.checkpoint strong { color: var(--fg); }
+.notice { font-size: 0.85rem; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .bar span { transition: width .3s ease; } .row { transition: background .15s, border-color .15s; } }
+</style>
+
+<main>
+  <header>
+    <div class="label">매일 22:00 체크인</div>
+    <h1>하루 여섯 칸</h1>
+    <div class="datebar">
+      <button id="prevBtn" aria-label="이전 날">‹</button>
+      <div id="dateLabel" class="num">—</div>
+      <button id="todayBtn">오늘</button>
+      <button id="nextBtn" aria-label="다음 날">›</button>
+    </div>
+  </header>
+
+  <section class="panel sober" aria-labelledby="soberTitle">
+    <div class="sober-top">
+      <span class="label" id="soberTitle" style="width:100%">혼술 안 한 지</span>
+      <span class="sober-count num" id="soberCount">—</span><span class="sober-unit">일째</span>
+      <span class="sober-since" id="soberSince"></span>
+    </div>
+    <div class="strip" id="strip" aria-label="최근 28일 혼술 기록"></div>
+    <div class="strip-legend"><span>4주 전</span><span><span style="color:var(--accent)">■</span> 안 마심 · <span style="color:var(--warn)">■</span> 마심</span><span>오늘</span></div>
+    <div class="plan" id="planView">
+      <p><span class="label">술 생각나면</span><span id="planText">0.00 한 캔 마신다</span></p>
+      <button class="linkbtn" id="planEditBtn">고치기</button>
+    </div>
+    <form class="plan-edit" id="planForm" hidden>
+      <input id="planInput" maxlength="80" aria-label="술 생각날 때 할 행동">
+      <button type="submit">저장</button>
+    </form>
+  </section>
+
+  <div id="warnings" class="checklist"></div>
+
+  <section class="panel" aria-labelledby="todayTitle">
+    <h2 id="todayTitle">오늘의 여섯 칸</h2>
+    <div class="checklist" id="checklist"></div>
+    <div class="status" id="status" role="status">기록을 불러오는 중…</div>
+  </section>
+
+  <section class="panel" aria-labelledby="weekTitle">
+    <h2 id="weekTitle">이번 주</h2>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="heatTitle">
+    <h2 id="heatTitle">최근 8주</h2>
+    <div class="heat-wrap">
+      <div class="heat-days"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+      <div class="heat" id="heat"></div>
+    </div>
+    <div class="legend">0칸 <i></i><i style="background:color-mix(in srgb,var(--accent) 22%,var(--off))"></i><i style="background:color-mix(in srgb,var(--accent) 45%,var(--off))"></i><i style="background:color-mix(in srgb,var(--accent) 72%,var(--off))"></i><i style="background:var(--accent)"></i> 6칸</div>
+    <div class="checkpoint" id="checkpoint"></div>
+  </section>
+
+  <p class="notice">한 번 빠지는 건 괜찮습니다. 두 번 연속만 막으면 됩니다.</p>
+</main>
+
+<script>
+const HABITS = [
+  { key: "vision",  name: "이상적인 하루 상상", min: "기상 후 1분", when: "아침" },
+  { key: "affirm",  name: "긍정 확언 필사", min: "3줄 · 갤럭시탭 삼성 노트", when: "아침" },
+  { key: "read",    name: "독서", min: "1쪽", when: "언제든" },
+  { key: "walk",    name: "운동", min: "10분 걷기 · 어깨는 쉬기", when: "언제든" },
+  { key: "nodrink", name: "혼술 안 하기", min: "혼자 마신 술 0잔", when: "저녁" },
+  { key: "review",  name: "저녁 회고", min: "후회 1줄 + 개선 1줄", when: "저녁" },
+];
+const CAUSES = ["주가", "스트레스", "피곤", "습관적", "기타"];
+const DEFAULTS = { startDate: "2026-11-05", soberSince: "2026-11-03", ifThen: "0.00 한 캔 마신다" };
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diffDays = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 86400000);
+const labelOf = (k) => { const d = parseKey(k); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})`; };
+function todayKey() { const now = new Date(); if (now.getHours() < 4) now.setDate(now.getDate() - 1); return keyOf(now); }
+const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "" });
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+let db = null;
+let days = {};          // date -> stored doc
+let config = { ...DEFAULTS };
+let selKey = todayKey();
+let draft = emptyDay(selKey);
+let dirty = false, saveTimer = null, writing = Promise.resolve(), loaded = false;
+
+function dayData(k) { return k === selKey ? draft : (days[k] || null); }
+function isDone(day, key) {
+  if (!day) return false;
+  if (key === "review") return !!(day.regret && day.regret.trim() && day.improve && day.improve.trim());
+  if (key === "nodrink") return day.nodrink === true;
+  return !!(day.habits && day.habits[key]);
+}
+const score = (day) => HABITS.reduce((s, h) => s + (isDone(day, h.key) ? 1 : 0), 0);
+function startKey() { return config.startDate || DEFAULTS.startDate; }
+
+/* ---------- sober counter ---------- */
+function soberState(k) {
+  const day = dayData(k);
+  if (day && day.nodrink === false) return "drank";
+  if (day && day.nodrink === true) return "sober";
+  // unrecorded days inside the current streak count as sober
+  const since = streakStart();
+  if (since && k >= since && k <= todayKey()) return "sober";
+  return "none";
+}
+function streakStart() {
+  const t = todayKey();
+  let lastDrink = null;
+  const all = { ...days, [selKey]: draft };
+  for (const k in all) if (all[k] && all[k].nodrink === false && k <= t && (!lastDrink || k > lastDrink)) lastDrink = k;
+  const base = config.soberSince || DEFAULTS.soberSince;
+  if (lastDrink && lastDrink >= base) return lastDrink === t ? null : addDays(lastDrink, 1);
+  return base;
+}
+function renderSober() {
+  const t = todayKey(), since = streakStart();
+  if (!since) { $("soberCount").textContent = "0"; $("soberSince").textContent = "오늘 마셨다고 기록했어요. 내일 1일째부터 다시 셉니다."; }
+  else { $("soberCount").textContent = String(diffDays(since, t) + 1); $("soberSince").textContent = `${labelOf(since)}부터`; }
+  const strip = $("strip"); strip.textContent = "";
+  for (let i = 27; i >= 0; i--) {
+    const k = addDays(t, -i), el = document.createElement("i"), s = soberState(k);
+    if (s !== "none") el.className = s;
+    if (i === 0) el.classList.add("today");
+    el.title = `${labelOf(k)} · ${s === "sober" ? "안 마심" : s === "drank" ? "마심" : "기록 없음"}`;
+    strip.appendChild(el);
+  }
+  $("planText").textContent = config.ifThen || DEFAULTS.ifThen;
+}
+
+/* ---------- warnings: never miss twice ---------- */
+function renderWarnings() {
+  const box = $("warnings"); box.textContent = "";
+  const t = todayKey(), y1 = addDays(t, -1), y2 = addDays(t, -2);
+  if (!loaded || y2 < startKey()) return;
+  const missed = HABITS.filter((h) => h.key !== "nodrink" && !isDone(dayData(y1), h.key) && !isDone(dayData(y2), h.key));
+  if (!missed.length) return;
+  const div = document.createElement("div"); div.className = "warn";
+  const s = document.createElement("strong"); s.textContent = "2일 연속 빠짐 · ";
+  div.append(s, `${missed.map((h) => h.name).join(", ")} — 오늘은 최소 기준만이라도: ${missed.map((h) => h.min.split(" · ")[0]).join(" / ")}`);
+  box.appendChild(div);
+}
+
+/* ---------- checklist ---------- */
+function renderChecklist() {
+  const list = $("checklist"); list.textContent = "";
+  for (const h of HABITS) {
+    if (h.key === "nodrink") { list.appendChild(drinkRow(h)); continue; }
+    if (h.key === "review") { list.appendChild(reviewBlock(h)); continue; }
+    const b = document.createElement("button");
+    b.className = "row"; b.setAttribute("role", "checkbox"); b.id = "h-" + h.key;
+    const on = isDone(draft, h.key); b.setAttribute("aria-checked", String(on));
+    b.innerHTML = `<span class="box">${on ? "✓" : ""}</span><span class="txt"><span class="name"></span><span class="min"></span></span><span class="when"></span>`;
+    b.querySelector(".name").textContent = h.name; b.querySelector(".min").textContent = h.min; b.querySelector(".when").textContent = h.when;
+    b.addEventListener("click", () => { draft.habits = { ...draft.habits, [h.key]: !on }; changed(); });
+    list.appendChild(b);
+  }
+}
+function drinkRow(h) {
+  const wrap = document.createElement("div"); wrap.className = "row drink";
+  wrap.setAttribute("aria-checked", String(draft.nodrink === true));
+  wrap.innerHTML = `<div class="drink-head"><span class="box">${draft.nodrink === true ? "✓" : ""}</span><span class="txt"><span class="name"></span><span class="min"></span></span><span class="when"></span></div>`;
+  wrap.querySelector(".name").textContent = h.name; wrap.querySelector(".min").textContent = h.min; wrap.querySelector(".when").textContent = h.when;
+  const seg = document.createElement("div"); seg.className = "seg";
+  for (const [val, txt, cls] of [[true, "지켰다", "ok"], [false, "마셨다", "no"]]) {
+    const b = document.createElement("button"); b.className = cls; b.textContent = txt; b.id = "drink-" + cls;
+    b.setAttribute("aria-pressed", String(draft.nodrink === val));
+    b.addEventListener("click", () => { draft.nodrink = draft.nodrink === val ? null : val; if (draft.nodrink !== false) draft.cause = null; changed(); });
+    seg.appendChild(b);
+  }
+  wrap.appendChild(seg);
+  if (draft.nodrink === false) {
+    const c = document.createElement("div"); c.className = "causes";
+    c.innerHTML = `<span class="label">무엇 때문이었나요? 하나만 고르세요</span>`;
+    for (const cause of CAUSES) {
+      const b = document.createElement("button"); b.className = "chip"; b.textContent = cause;
+      b.setAttribute("aria-pressed", String(draft.cause === cause));
+      b.addEventListener("click", () => { draft.cause = draft.cause === cause ? null : cause; changed(); });
+      c.appendChild(b);
+    }
+    wrap.appendChild(c);
+  }
+  return wrap;
+}
+function reviewBlock(h) {
+  const wrap = document.createElement("div"); wrap.className = "row drink";
+  const on = isDone(draft, "review"); wrap.setAttribute("aria-checked", String(on));
+  wrap.innerHTML = `<div class="drink-head"><span class="box">${on ? "✓" : ""}</span><span class="txt"><span class="name"></span><span class="min"></span></span><span class="when"></span></div>
+    <div class="review">
+      <label for="regret">오늘 후회한 일 하나</label><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다"></textarea>
+      <label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 앱 알림만 켜 두고 12시·15시에만 확인"></textarea>
+    </div>`;
+  wrap.querySelector(".name").textContent = h.name; wrap.querySelector(".min").textContent = h.min; wrap.querySelector(".when").textContent = h.when;
+  const r = wrap.querySelector("#regret"), i = wrap.querySelector("#improve");
+  r.value = draft.regret || ""; i.value = draft.improve || "";
+  const onInput = () => { draft.regret = r.value; draft.improve = i.value; scheduleSave(); renderStats(); const ok = isDone(draft, "review"); wrap.setAttribute("aria-checked", String(ok)); wrap.querySelector(".box").textContent = ok ? "✓" : ""; };
+  r.addEventListener("input", onInput); i.addEventListener("input", onInput);
+  return wrap;
+}
+
+/* ---------- stats ---------- */
+function renderWeek() {
+  const t = todayKey(), d = parseKey(t), monday = addDays(t, -((d.getDay() + 6) % 7));
+  const from = monday < startKey() ? startKey() : monday;
+  const n = Math.max(0, diffDays(from, t) + 1);
+  const box = $("week"); box.textContent = "";
+  for (const h of HABITS) {
+    let c = 0; for (let i = 0; i < n; i++) if (isDone(dayData(addDays(from, i)), h.key)) c++;
+    const row = document.createElement("div"); row.className = "wrow";
+    row.innerHTML = `<span></span><div class="bar"><span style="width:${n ? (c / n) * 100 : 0}%"></span></div><span class="num">${c}/${n}</span>`;
+    row.firstChild.textContent = h.name; box.appendChild(row);
+  }
+}
+function renderHeat() {
+  const t = todayKey(), d = parseKey(t), monday = addDays(t, -((d.getDay() + 6) % 7)), first = addDays(monday, -49);
+  const heat = $("heat"); heat.textContent = "";
+  for (let i = 0; i < 56; i++) {
+    const k = addDays(first, i), el = document.createElement("i");
+    if (k > t) el.className = "future";
+    else if (k >= startKey()) { const s = score(dayData(k)); el.dataset.l = s === 0 ? 0 : s <= 2 ? 1 : s <= 4 ? 2 : s === 5 ? 3 : 4; el.title = `${labelOf(k)} · ${s}/6`; }
+    else el.title = `${labelOf(k)} · 시작 전`;
+    if (k === selKey) el.classList.add("sel");
+    heat.appendChild(el);
+  }
+  // checkpoint: 2 weeks after start, 60% rule
+  const s0 = startKey(), cp = addDays(s0, 14), n = Math.max(1, Math.min(diffDays(s0, t) + 1, 14));
+  let done = 0; for (let i = 0; i < n; i++) done += score(dayData(addDays(s0, i)));
+  const pct = Math.round((done / (n * 6)) * 100);
+  const cpEl = $("checkpoint");
+  cpEl.innerHTML = t < cp
+    ? `1단계 점검 <strong class="num">${labelOf(cp)}</strong> · 지금까지 전체 달성률 <strong class="num">${pct}%</strong> (기준 60%)`
+    : `1단계 점검 결과: 첫 2주 전체 달성률 <strong class="num">${pct}%</strong> — ${pct >= 60 ? "6칸 유지" : "아침 루틴·혼술·회고 3칸으로 줄이기"}`;
+}
+function renderStats() { renderSober(); renderWarnings(); renderWeek(); renderHeat(); }
+function renderDate() {
+  $("dateLabel").textContent = labelOf(selKey) + (selKey === todayKey() ? " · 오늘" : "");
+  $("nextBtn").disabled = selKey >= todayKey();
+  $("todayBtn").hidden = selKey === todayKey();
+}
+function renderAll() { renderDate(); renderChecklist(); renderStats(); }
+
+/* ---------- saving ---------- */
+function setStatus(msg, err) { const s = $("status"); s.textContent = msg; s.classList.toggle("err", !!err); }
+function changed() { scheduleSave(); renderAll(); }
+function scheduleSave() {
+  if (!db) { setStatus("저장할 수 없어요. claude.ai에 로그인한 상태로 이 페이지를 열어 주세요.", true); return; }
+  dirty = true; setStatus("저장 중…");
+  clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600);
+}
+function flush() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!dirty || !db) return writing;
+  const k = selKey, body = { ...clone(draft), date: k, updatedAt: new Date().toISOString() };
+  dirty = false;
+  writing = writing.then(() => db.collection("days").doc(k).set(body))
+    .then(() => { if (!dirty) setStatus("저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })); })
+    .catch((e) => { dirty = true; setStatus(e && e.code === "quota_exceeded" ? "저장 공간이 가득 찼어요." : "저장하지 못했어요. 연결을 확인하고 칸을 다시 눌러 주세요.", true); });
+  return writing;
+}
+function goTo(k) {
+  flush();
+  selKey = k; draft = clone(days[k] || emptyDay(k));
+  renderAll();
+}
+
+/* ---------- wiring ---------- */
+$("prevBtn").addEventListener("click", () => goTo(addDays(selKey, -1)));
+$("nextBtn").addEventListener("click", () => { if (selKey < todayKey()) goTo(addDays(selKey, 1)); });
+$("todayBtn").addEventListener("click", () => goTo(todayKey()));
+$("planEditBtn").addEventListener("click", () => { $("planInput").value = config.ifThen || DEFAULTS.ifThen; $("planView").hidden = true; $("planForm").hidden = false; $("planInput").focus(); });
+$("planForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("planInput").value.trim(); $("planView").hidden = false; $("planForm").hidden = true;
+  if (!v || !db) return;
+  config = { ...config, ifThen: v }; renderSober();
+  db.doc("config/main").set({ startDate: startKey(), soberSince: config.soberSince || DEFAULTS.soberSince, ifThen: v }).catch(() => setStatus("계획 문구를 저장하지 못했어요.", true));
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+
+renderAll();
+
+(async () => {
+  db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db) { setStatus("기록 저장소에 연결할 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.", true); return; }
+  const slow = setTimeout(() => setStatus("기록을 아직 불러오지 못했어요. 연결이 느린 것 같습니다.", true), 10000);
+  db.doc("config/main").onSnapshot((snap) => { if (snap.exists) { config = { ...DEFAULTS, ...snap.data() }; renderStats(); } }, () => {});
+  db.collection("days").onSnapshot((snap) => {
+    days = {}; snap.docs.forEach((d) => { days[d.id] = d.data(); });
+    if (!snap.metadata.fromCache) { clearTimeout(slow); if (!loaded) setStatus(""); loaded = true; }
+    const active = document.activeElement && (document.activeElement.id === "regret" || document.activeElement.id === "improve");
+    if (!dirty && !active && !saveTimer) { draft = clone(days[selKey] || emptyDay(selKey)); renderAll(); }
+    else renderStats();
+  }, (e) => { clearTimeout(slow); setStatus("기록을 불러오지 못했어요. 페이지를 다시 열어 주세요.", true); });
+})();
+</script>
