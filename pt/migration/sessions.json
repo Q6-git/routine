@@ -1,0 +1,4487 @@
+[
+ {
+  "doc_id": "2026-08-19",
+  "data": {
+   "date": "2026-08-19",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 70.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-21",
+  "data": {
+   "date": "2026-08-21",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-24",
+  "data": {
+   "date": "2026-08-24",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 70.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 70.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 20,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 35.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-25",
+  "data": {
+   "date": "2026-08-25",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 32.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 32.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 32.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 32.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-26",
+  "data": {
+   "date": "2026-08-26",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-27",
+  "data": {
+   "date": "2026-08-27",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_abd",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-28",
+  "data": {
+   "date": "2026-08-28",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 15,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 70.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-29",
+  "data": {
+   "date": "2026-08-29",
+   "plan": "home_lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "bw_squat",
+     "sets": [
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-08-31",
+  "data": {
+   "date": "2026-08-31",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 11,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 7,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 10,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "arm_curl",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-01",
+  "data": {
+   "date": "2026-09-01",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "rdl",
+     "sets": [
+      {
+       "w": 10.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 10.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_add",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "사이클(BikeErg)",
+     "min": 30,
+     "km": 13.782,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-02",
+  "data": {
+   "date": "2026-09-02",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "arm_curl",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral_raise",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 11,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "arm_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 14,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 — 고립 위주",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-03",
+  "data": {
+   "date": "2026-09-03",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "rdl",
+     "sets": [
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 13,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_add",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "사이클(BikeErg)",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-04",
+  "data": {
+   "date": "2026-09-04",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "rear_delt",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-07",
+  "data": {
+   "date": "2026-09-07",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 8,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lat_machine",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "lateral_raise",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 11,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-08",
+  "data": {
+   "date": "2026-09-08",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl_drax",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "rdl",
+     "sets": [
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 13,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_add",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "사이클(BikeErg)",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-09",
+  "data": {
+   "date": "2026-09-09",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "arm_curl",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "arm_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 55.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "rear_delt",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 — 고립 위주",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-10",
+  "data": {
+   "date": "2026-09-10",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "상체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-11",
+  "data": {
+   "date": "2026-09-11",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl_drax",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "rdl",
+     "sets": [
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 15.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_add",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "사이클(BikeErg)",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-12",
+  "data": {
+   "date": "2026-09-12",
+   "plan": "cardio",
+   "condition": null,
+   "entries": [],
+   "cardio": [
+    {
+     "kind": "수영",
+     "min": 90,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-13",
+  "data": {
+   "date": "2026-09-13",
+   "plan": "home_upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 30,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pushup",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chinup",
+     "sets": [
+      {
+       "w": null,
+       "r": 5,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 3,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸/홈트",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-14",
+  "data": {
+   "date": "2026-09-14",
+   "plan": "home_lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 20,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 20,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bw_squat",
+     "sets": [
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 20,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "맨몸/야외",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-16",
+  "data": {
+   "date": "2026-09-16",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 13,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.2,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.2,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-09-19",
+  "data": {
+   "date": "2026-09-19",
+   "plan": "home_lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bw_squat",
+     "sets": [
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 40,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-01",
+  "data": {
+   "date": "2026-10-01",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.2,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.2,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-02",
+  "data": {
+   "date": "2026-10-02",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 32.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl_drax",
+     "sets": [
+      {
+       "w": 25.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 35.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-05",
+  "data": {
+   "date": "2026-10-05",
+   "plan": "home_upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pushup",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chinup",
+     "sets": [
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸/홈트",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-06",
+  "data": {
+   "date": "2026-10-06",
+   "plan": "home_lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bw_squat",
+     "sets": [
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸/홈트",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-07",
+  "data": {
+   "date": "2026-10-07",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 7,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.3,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.3,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-09",
+  "data": {
+   "date": "2026-10-09",
+   "plan": "home_lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "bw_squat",
+     "sets": [
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 45,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "calf_raise",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸/홈트",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-10",
+  "data": {
+   "date": "2026-10-10",
+   "plan": "home_upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "crunch",
+     "sets": [
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 33,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pushup",
+     "sets": [
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 25,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chinup",
+     "sets": [
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": null,
+       "r": 4,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [],
+   "note": "맨몸/홈트",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-14",
+  "data": {
+   "date": "2026-10-14",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.3,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.3,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-16",
+  "data": {
+   "date": "2026-10-16",
+   "plan": "lower",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "leg_press",
+     "sets": [
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 120.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_ext",
+     "sets": [
+      {
+       "w": 40.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 47.0,
+       "r": 12,
+       "rir": "0",
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "leg_curl_drax",
+     "sets": [
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 30.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "rdl",
+     "sets": [
+      {
+       "w": 20.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 20.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "hip_add",
+     "sets": [
+      {
+       "w": 80.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 100.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "사이클(BikeErg)",
+     "min": 30,
+     "km": null,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "하체",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-22",
+  "data": {
+   "date": "2026-10-22",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "overhead_press",
+     "sets": [
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 60.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "row",
+     "sets": [
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.3,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.3,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-28",
+  "data": {
+   "date": "2026-10-28",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.3,
+     "done": true,
+     "warmup": true
+    }
+   ],
+   "note": "중단 세션",
+   "short": true,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-10-29",
+  "data": {
+   "date": "2026-10-29",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 130.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.3,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "중단 세션",
+   "short": true,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ },
+ {
+  "doc_id": "2026-11-03",
+  "data": {
+   "date": "2026-11-03",
+   "plan": "upper",
+   "condition": null,
+   "entries": [
+    {
+     "ex": "chest_press",
+     "sets": [
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 90.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pulldown",
+     "sets": [
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 110.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    },
+    {
+     "ex": "pec_fly",
+     "sets": [
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 45.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      },
+      {
+       "w": 50.0,
+       "r": 12,
+       "rir": null,
+       "done": true
+      }
+     ]
+    }
+   ],
+   "cardio": [
+    {
+     "kind": "러닝",
+     "min": 10,
+     "km": 1.3,
+     "done": true,
+     "warmup": true
+    },
+    {
+     "kind": "러닝",
+     "min": 35,
+     "km": 5.3,
+     "done": true,
+     "warmup": false
+    }
+   ],
+   "note": "상체 + 러닝",
+   "short": false,
+   "imported": true,
+   "updatedAt": "2026-11-05T00:00:00.000Z"
+  }
+ }
+]
