@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "pwa",
+    "ignore": ["build.py", "README.md", "**/.*"],
+    "headers": [
+      { "source": "sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "**/*.@(html|json|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}

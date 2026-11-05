@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2C7A6A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여섯 칸">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="local-db.js"></script>
+</head>
+<body>
+<title>하루 여섯 칸</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column, two tabs. 습관 = 22:00 check-in (sober counter, six boxes, week, 8-week grid).
+   운동 = gym-floor logger (today's template, set rows with RIR buttons, suggestions) above the week's training load. */
+:root {
+  --bg: #F2F4F7;
+  --surface: #FFFFFF;
+  --fg: #1A2231;
+  --muted: #5D6777;
+  --line: #DCE1E9;
+  --accent: #2C7A6A;
+  --accent-soft: #DDEFEA;
+  --accent-fg: #FFFFFF;
+  --warn: #B6531A;
+  --warn-soft: #FBE9DD;
+  --off: #E7EAF0;
+  --font-display: "Gowun Batang", "Noto Serif KR", serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151D; --surface: #19202B; --fg: #E5E9EF; --muted: #98A2B3; --line: #2A3341;
+    --accent: #5EC2A9; --accent-soft: #1D3833; --accent-fg: #0E1A17; --warn: #F2924F; --warn-soft: #3A2619; --off: #222A36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151D; --surface: #19202B; --fg: #E5E9EF; --muted: #98A2B3; --line: #2A3341;
+  --accent: #5EC2A9; --accent-soft: #1D3833; --accent-fg: #0E1A17; --warn: #F2924F; --warn-soft: #3A2619; --off: #222A36;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 72px;
+}
+main { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.1rem; }
+h3 { font-size: 1rem; }
+.label { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px 14px; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.ghost { background: none; border-style: dashed; color: var(--muted); }
+.btn.danger { color: var(--warn); border-color: var(--warn); background: none; }
+.linkbtn { background: none; border: none; color: var(--accent); font-size: 0.85rem; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; }
+
+header { display: flex; flex-direction: column; gap: 10px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--off); padding: 4px; border-radius: 12px; }
+.tabs a { text-align: center; padding: 8px; border-radius: 9px; text-decoration: none; color: var(--muted); font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.datebar { display: flex; align-items: center; gap: 8px; }
+.datebar button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 1.1rem; }
+.datebar button:disabled { opacity: 0.35; cursor: default; }
+#dateLabel { flex: 1; font-weight: 600; font-size: 1.05rem; }
+#todayBtn { width: auto; padding: 0 12px; font-size: 0.85rem; }
+
+/* sober hero */
+.sober { background: var(--accent-soft); border-color: transparent; }
+.sober-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sober-count { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-weight: 700; }
+.sober-unit { font-size: 1.05rem; font-weight: 600; }
+.sober-since { color: var(--muted); font-size: 0.85rem; width: 100%; }
+.strip { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; }
+.strip i { aspect-ratio: 1; border-radius: 3px; background: var(--off); display: block; max-width: 100%; }
+.strip i.sober { background: var(--accent); }
+.strip i.drank { background: var(--warn); }
+.strip i.today { outline: 2px solid var(--fg); outline-offset: 1px; }
+.strip-legend { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
+.plan { display: flex; gap: 10px; align-items: flex-start; border-top: 1px dashed var(--accent); padding-top: 12px; }
+.plan p { margin: 0; flex: 1; min-width: 0; font-weight: 500; }
+.plan .label { color: var(--accent); display: block; margin-bottom: 2px; }
+.plan-edit { display: flex; gap: 8px; }
+.plan-edit input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.plan-edit button { border: none; border-radius: 8px; background: var(--accent); color: var(--accent-fg); padding: 0 14px; font-weight: 600; }
+
+.warn { background: var(--warn-soft); color: var(--fg); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; border-left: 4px solid var(--warn); }
+.warn strong { color: var(--warn); }
+
+/* checklist */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-align: left; width: 100%; }
+.row .box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; color: var(--accent-fg); }
+.row[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.row[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
+.row .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.row .name { font-weight: 600; }
+.row .min { font-size: 0.8rem; color: var(--muted); }
+.row .when { font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.drink { flex-direction: column; align-items: stretch; cursor: default; }
+.drink-head { display: flex; align-items: center; gap: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 9px; font-weight: 600; }
+.seg button[aria-pressed="true"].ok { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.seg button[aria-pressed="true"].no { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.causes { display: flex; flex-wrap: wrap; gap: 6px; }
+.causes .label { width: 100%; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 0.85rem; }
+.chip[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.chip.good[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.review { display: flex; flex-direction: column; gap: 8px; }
+.review label { font-size: 0.85rem; font-weight: 600; }
+textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.qrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; font-size: 0.9rem; }
+.qrow .seg { grid-template-columns: auto auto; }
+.qrow .seg button { padding: 6px 12px; font-size: 0.85rem; }
+
+/* week + heat */
+.week { display: flex; flex-direction: column; gap: 8px; }
+.wrow { display: grid; grid-template-columns: 9.5em 1fr 3.6em; gap: 10px; align-items: center; font-size: 0.88rem; }
+.bar { height: 8px; border-radius: 99px; background: var(--off); overflow: hidden; position: relative; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.bar.band::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.bar.band span { position: relative; }
+.bar.over span { background: var(--warn); }
+.wrow .num { text-align: right; color: var(--muted); font-size: 0.82rem; }
+.heat-wrap { display: grid; grid-template-columns: auto 1fr; gap: 6px; }
+.heat-days { display: grid; grid-template-rows: repeat(7, 1fr); gap: 4px; font-size: 0.7rem; color: var(--muted); }
+.heat-days span { display: flex; align-items: center; }
+.heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.heat i { display: block; aspect-ratio: 1; border-radius: 4px; background: var(--off); max-width: 100%; }
+.heat i[data-l="1"] { background: color-mix(in srgb, var(--accent) 22%, var(--off)); }
+.heat i[data-l="2"] { background: color-mix(in srgb, var(--accent) 45%, var(--off)); }
+.heat i[data-l="3"] { background: color-mix(in srgb, var(--accent) 72%, var(--off)); }
+.heat i[data-l="4"] { background: var(--accent); }
+.heat i.future { background: transparent; border: 1px dashed var(--line); }
+.heat i.sel { outline: 2px solid var(--fg); outline-offset: 1px; }
+.legend { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font-size: 0.72rem; color: var(--muted); }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; background: var(--off); }
+.checkpoint { font-size: 0.88rem; color: var(--muted); }
+.checkpoint strong { color: var(--fg); }
+.notice { font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+/* workout */
+.plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 0.75rem; border-radius: 99px; padding: 2px 10px; background: var(--off); color: var(--muted); font-weight: 600; white-space: nowrap; }
+.pill.warnp { background: var(--warn-soft); color: var(--warn); }
+.pill.okp { background: var(--accent-soft); color: var(--accent); }
+.cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cond button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 6px; font-weight: 600; }
+.warm { display: flex; flex-direction: column; gap: 6px; }
+.tick { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); text-align: left; width: 100%; font-size: 0.9rem; }
+.tick .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: var(--accent-fg); flex: none; }
+.tick[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
+.ex { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ex.restricted { border-color: var(--warn); }
+.ex-head { display: flex; align-items: flex-start; gap: 8px; }
+.ex-head .t { flex: 1; min-width: 0; }
+.ex-name { font-weight: 600; }
+.sugg { font-size: 0.82rem; color: var(--accent); font-weight: 500; }
+.exnote { font-size: 0.78rem; color: var(--muted); }
+.howto { font-size: 0.82rem; color: var(--fg); background: var(--off); border-radius: 8px; padding: 8px 10px; }
+.iconbtn { border: none; background: none; color: var(--muted); padding: 2px 6px; font-size: 0.9rem; }
+.sets { display: flex; flex-direction: column; gap: 6px; }
+.set { display: grid; grid-template-columns: 1.1em minmax(0, 1fr) minmax(0, 0.8fr) auto 38px; gap: 5px; align-items: center; }
+@media (max-width: 380px) { .ex { padding: 10px; } #sessionPanel { padding: 12px; } .rir { grid-template-columns: repeat(3, 28px); } }
+.set.bw { grid-template-columns: 1.2em minmax(0, 1fr) auto 40px; }
+.set.hdr { font-size: 0.7rem; color: var(--muted); }
+.set.hdr span:nth-last-child(2) { white-space: pre; font-family: var(--font-data); padding-left: 8px; }
+.set .idx { font-size: 0.75rem; color: var(--muted); text-align: center; }
+.field { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 0; }
+.field input { width: 100%; min-width: 0; border: none; background: none; padding: 8px 2px; text-align: center; -moz-appearance: textfield; appearance: textfield; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.field input::-webkit-outer-spin-button, .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field span { font-size: 0.75rem; color: var(--muted); padding-right: 8px; }
+.rir { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; }
+.rir button { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; height: 34px; font-family: var(--font-data); font-size: 0.85rem; }
+.rir button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.rir button.z[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: var(--surface); }
+.done { width: 40px; height: 36px; border-radius: 9px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; color: var(--muted); }
+.done[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.set.isdone .field { background: var(--accent-soft); border-color: transparent; }
+.ex-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ex-actions .btn { padding: 7px 12px; font-size: 0.85rem; }
+.cfg { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: end; font-size: 0.8rem; }
+.cfg label { display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+.cardio { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) 40px; gap: 6px; align-items: center; }
+select { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px; min-width: 0; width: 100%; }
+.addrow { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.golf { display: flex; flex-direction: column; gap: 8px; }
+.golf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.golf-grid label { display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: var(--off); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kpi b { font-family: var(--font-data); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.kpi.bad b { color: var(--warn); }
+.kpi span { font-size: 0.75rem; color: var(--muted); }
+.hist { display: flex; flex-direction: column; }
+.hist button { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; text-align: left; background: none; border: none; border-top: 1px solid var(--line); padding: 9px 0; font-size: 0.85rem; }
+.hist button:first-child { border-top: none; }
+.hist .d { font-family: var(--font-data); color: var(--muted); }
+.confirm { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.85rem; }
+#exportBox { font-family: var(--font-data); font-size: 0.75rem; min-height: 160px; }
+
+#status { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); font-size: 0.8rem; padding: 6px 14px; border-radius: 99px; max-width: calc(100% - 32px); text-align: center; z-index: 5; }
+#status.err { background: var(--warn); color: var(--surface); }
+#status:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) { .bar span { transition: width .3s ease; } .row { transition: background .15s, border-color .15s; } }
+</style>
+
+<main>
+  <header>
+    <div class="label">매일 22:00 체크인</div>
+    <h1>하루 여섯 칸</h1>
+    <nav class="tabs" aria-label="화면">
+      <a href="#habits" id="tabHabits">습관</a>
+      <a href="#workout" id="tabWorkout">운동</a>
+    </nav>
+    <div class="datebar">
+      <button id="prevBtn" aria-label="이전 날">‹</button>
+      <div id="dateLabel" class="num">—</div>
+      <button id="todayBtn">오늘</button>
+      <button id="nextBtn" aria-label="다음 날">›</button>
+    </div>
+  </header>
+
+  <!-- ===================== 습관 ===================== -->
+  <div id="viewHabits" class="stack" style="gap:20px">
+    <section class="panel sober" aria-labelledby="soberTitle">
+      <div class="sober-top">
+        <span class="label" id="soberTitle" style="width:100%">혼술 안 한 지</span>
+        <span class="sober-count num" id="soberCount">—</span><span class="sober-unit">일째</span>
+        <span class="sober-since" id="soberSince"></span>
+      </div>
+      <div class="strip" id="strip" aria-label="최근 28일 혼술 기록"></div>
+      <div class="strip-legend"><span>4주 전</span><span><span style="color:var(--accent)">■</span> 안 마심 · <span style="color:var(--warn)">■</span> 마심</span><span>오늘</span></div>
+      <div class="plan" id="planView">
+        <p><span class="label">술 생각나면</span><span id="planText">0.00 한 캔 마신다</span></p>
+        <button class="linkbtn" id="planEditBtn">고치기</button>
+      </div>
+      <form class="plan-edit" id="planForm" hidden>
+        <input id="planInput" maxlength="80" aria-label="술 생각날 때 할 행동">
+        <button type="submit">저장</button>
+      </form>
+    </section>
+
+    <div id="warnings" class="checklist"></div>
+
+    <section class="panel" aria-labelledby="todayTitle">
+      <h2 id="todayTitle">오늘의 여섯 칸</h2>
+      <div class="checklist" id="checklist"></div>
+    </section>
+
+    <section class="panel" id="shoulderPanel" aria-labelledby="shoulderTitle" hidden>
+      <h2 id="shoulderTitle">주간 어깨 점검</h2>
+      <div class="stack" id="shoulderQs"></div>
+      <div id="shoulderMsg"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="weekTitle">
+      <h2 id="weekTitle">이번 주</h2>
+      <div class="week" id="week"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="heatTitle">
+      <h2 id="heatTitle">최근 8주</h2>
+      <div class="heat-wrap">
+        <div class="heat-days"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+        <div class="heat" id="heat"></div>
+      </div>
+      <div class="legend">0칸 <i></i><i style="background:color-mix(in srgb,var(--accent) 22%,var(--off))"></i><i style="background:color-mix(in srgb,var(--accent) 45%,var(--off))"></i><i style="background:color-mix(in srgb,var(--accent) 72%,var(--off))"></i><i style="background:var(--accent)"></i> 6칸</div>
+      <div class="checkpoint" id="checkpoint"></div>
+    </section>
+
+    <p class="notice">한 번 빠지는 건 괜찮습니다. 두 번 연속만 막으면 됩니다.</p>
+  </div>
+
+  <!-- ===================== 운동 ===================== -->
+  <div id="viewWorkout" class="stack" style="gap:20px" hidden>
+    <section class="panel" id="sessionPanel" aria-label="오늘 세션"></section>
+    <section class="panel" aria-labelledby="loadTitle">
+      <h2 id="loadTitle">이번 주 운동</h2>
+      <div id="load" class="stack" style="gap:12px"></div>
+    </section>
+    <section class="panel" aria-labelledby="histTitle">
+      <h2 id="histTitle">최근 세션</h2>
+      <div class="hist" id="hist"></div>
+    </section>
+    <section class="panel" aria-labelledby="expTitle">
+      <h2 id="expTitle">기록 내보내기</h2>
+      <p class="muted" style="margin:0">최근 4주 기록을 기존 운동 노트 형식의 마크다운으로 복사합니다. Obsidian 백업용입니다.</p>
+      <div><button class="btn" id="exportBtn">마크다운 복사</button></div>
+      <textarea id="exportBox" readonly hidden aria-label="내보낸 마크다운"></textarea>
+    </section>
+  </div>
+
+  <section class="panel" id="backupPanel" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">이 기기 백업</h2>
+    <p class="muted" style="margin:0">기록은 이 휴대폰에만 저장됩니다. 폰을 바꾸기 전이나 한 달에 한 번, 백업 파일을 저장해 두세요. 이 파일을 Claude에게 올리면 그대로 코칭에 쓸 수 있습니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="backupSave">백업 파일 저장</button>
+      <label class="btn" for="backupFile" style="cursor:pointer">백업 불러오기</label>
+      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+    </div>
+    <div id="backupMsg" class="muted"></div>
+  </section>
+</main>
+<div id="status" role="status"></div>
+
+<script>
+/* ================= shared ================= */
+const HABITS = [
+  { key: "vision",  name: "이상적인 하루 상상", min: "기상 후 1분", when: "아침" },
+  { key: "affirm",  name: "긍정 확언 필사", min: "3줄 · 갤럭시탭 삼성 노트", when: "아침" },
+  { key: "read",    name: "독서", min: "1쪽", when: "언제든" },
+  { key: "walk",    name: "운동", min: "오늘 일정 무엇이든 · 또는 산책·사이클 10분 · 일요일은 휴식", when: "언제든" },
+  { key: "nodrink", name: "혼술 안 하기", min: "혼자 마신 술 0잔", when: "저녁" },
+  { key: "review",  name: "저녁 회고", min: "후회 1줄 + 개선 1줄", when: "저녁" },
+];
+const CAUSES = ["주가", "스트레스", "피곤", "습관적", "기타"];
+const DEFAULTS = { startDate: "2026-11-05", soberSince: "2026-11-03", ifThen: "0.00 한 캔 마신다" };
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const keyOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
+const diffDays = (a, b) => Math.round((parseKey(b) - parseKey(a)) / 86400000);
+const dow = (k) => parseKey(k).getDay();
+const labelOf = (k) => { const d = parseKey(k); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})`; };
+const shortLabel = (k) => { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()} ${WD[d.getDay()]}`; };
+function todayKey() { const now = new Date(); if (now.getHours() < 4) now.setDate(now.getDate() - 1); return keyOf(now); }
+const mondayOf = (k) => addDays(k, -((dow(k) + 6) % 7));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const lsDel = (k) => { try { localStorage.removeItem(k); } catch {} };
+const lsKeys = () => { try { return Object.keys(localStorage); } catch { return []; } };
+
+let db = null, loaded = false;
+let days = {}, sessions = {}, config = { ...DEFAULTS }, exCfg = {};
+let selKey = todayKey();
+const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "" });
+let draft = emptyDay(selKey);     // habits doc for selKey
+let sess = null;                  // session doc for selKey (or null)
+let view = "habits";
+
+/* ---------- saving (debounced, one write at a time, local backup for weak signal) ---------- */
+const pending = new Map();
+let chain = Promise.resolve(), saveTimer = null;
+function setStatus(msg, err) { const s = $("status"); s.textContent = msg || ""; s.classList.toggle("err", !!err); if (msg && !err) { clearTimeout(setStatus.t); setStatus.t = setTimeout(() => { if (!pending.size) s.textContent = ""; }, 2500); } }
+function queueSave(path, body) {
+  body = { ...clone(body), updatedAt: new Date().toISOString() };
+  pending.set(path, body); lsSet("pending:" + path, body);
+  if (!db) { setStatus("이 기기에 임시 저장됨 · 연결되면 올립니다", true); return; }
+  setStatus("저장 중…");
+  clearTimeout(saveTimer); saveTimer = setTimeout(flushAll, 600);
+}
+function flushAll() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!db || !pending.size) return chain;
+  const items = [...pending]; pending.clear();
+  for (const [path, body] of items) {
+    chain = chain.then(() => body.__delete ? db.doc(path).delete() : db.doc(path).set(body))
+      .then(() => { if (!pending.has(path)) lsDel("pending:" + path); })
+      .catch((e) => { if (!pending.has(path)) pending.set(path, body); setStatus(e && e.code === "quota_exceeded" ? "저장 공간이 가득 찼어요." : "신호가 약해 아직 못 올렸어요. 이 기기에 보관 중이고, 다시 누르면 올립니다.", true); });
+  }
+  chain = chain.then(() => { if (!pending.size) setStatus("저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" })); });
+  return chain;
+}
+
+/* ================= 습관 ================= */
+function sessionActive(s) {
+  if (!s) return false;
+  if ((s.entries || []).some((e) => (e.sets || []).some((x) => x.done))) return true;
+  if ((s.cardio || []).some((c) => c.done)) return true;
+  return !!(s.golf && s.golf.done);
+}
+function sessOf(k) { return k === selKey ? sess : sessions[k] || null; }
+function dayData(k) { return k === selKey ? draft : (days[k] || null); }
+function walkSource(k) {
+  if (sessionActive(sessOf(k))) return "기록";
+  if (dow(k) === 0) return "휴식일";
+  return null;
+}
+function isDone(k, key) {
+  const day = dayData(k);
+  if (key === "walk") return !!walkSource(k) || !!(day && day.habits && day.habits.walk);
+  if (!day) return false;
+  if (key === "review") return !!(day.regret && day.regret.trim() && day.improve && day.improve.trim());
+  if (key === "nodrink") return day.nodrink === true;
+  return !!(day.habits && day.habits[key]);
+}
+const score = (k) => HABITS.reduce((s, h) => s + (isDone(k, h.key) ? 1 : 0), 0);
+const startKey = () => config.startDate || DEFAULTS.startDate;
+
+function streakStart() {
+  const t = todayKey(); let lastDrink = null;
+  const all = { ...days, [selKey]: draft };
+  for (const k in all) if (all[k] && all[k].nodrink === false && k <= t && (!lastDrink || k > lastDrink)) lastDrink = k;
+  const base = config.soberSince || DEFAULTS.soberSince;
+  if (lastDrink && lastDrink >= base) return lastDrink === t ? null : addDays(lastDrink, 1);
+  return base;
+}
+function soberState(k) {
+  const day = dayData(k);
+  if (day && day.nodrink === false) return "drank";
+  if (day && day.nodrink === true) return "sober";
+  const since = streakStart();
+  return since && k >= since && k <= todayKey() ? "sober" : "none";
+}
+function renderSober() {
+  const t = todayKey(), since = streakStart();
+  if (!since) { $("soberCount").textContent = "0"; $("soberSince").textContent = "오늘 마셨다고 기록했어요. 내일 1일째부터 다시 셉니다."; }
+  else { $("soberCount").textContent = String(diffDays(since, t) + 1); $("soberSince").textContent = `${labelOf(since)}부터`; }
+  const strip = $("strip"); strip.textContent = "";
+  for (let i = 27; i >= 0; i--) {
+    const k = addDays(t, -i), e = el("i"), s = soberState(k);
+    if (s !== "none") e.className = s;
+    if (i === 0) e.classList.add("today");
+    e.title = `${labelOf(k)} · ${s === "sober" ? "안 마심" : s === "drank" ? "마심" : "기록 없음"}`;
+    strip.appendChild(e);
+  }
+  $("planText").textContent = config.ifThen || DEFAULTS.ifThen;
+}
+function renderWarnings() {
+  const box = $("warnings"); box.textContent = "";
+  const t = todayKey(), y1 = addDays(t, -1), y2 = addDays(t, -2);
+  if (!loaded || y2 < startKey()) return;
+  const missed = HABITS.filter((h) => h.key !== "nodrink" && !isDone(y1, h.key) && !isDone(y2, h.key));
+  if (!missed.length) return;
+  const div = el("div", "warn"), s = el("strong", null, "2일 연속 빠짐 · ");
+  div.append(s, `${missed.map((h) => h.name).join(", ")} — 오늘은 최소 기준만이라도: ${missed.map((h) => h.min.split(" · ")[0]).join(" / ")}`);
+  box.appendChild(div);
+}
+function habitHead(wrap, h, on, sub) {
+  wrap.innerHTML = `<span class="box">${on ? "✓" : ""}</span><span class="txt"><span class="name"></span><span class="min"></span></span><span class="when"></span>`;
+  wrap.querySelector(".name").textContent = h.name; wrap.querySelector(".min").textContent = sub || h.min; wrap.querySelector(".when").textContent = h.when;
+}
+function renderChecklist() {
+  const list = $("checklist"); list.textContent = "";
+  for (const h of HABITS) {
+    if (h.key === "nodrink") { list.appendChild(drinkRow(h)); continue; }
+    if (h.key === "review") { list.appendChild(reviewBlock(h)); continue; }
+    const b = el("button", "row"); b.setAttribute("role", "checkbox"); b.id = "h-" + h.key;
+    const on = isDone(selKey, h.key); b.setAttribute("aria-checked", String(on));
+    let sub = null;
+    if (h.key === "walk") { const src = walkSource(selKey); if (src === "기록") sub = "운동 탭 기록으로 자동 체크됨"; else if (src === "휴식일") sub = "계획된 휴식일 · 자동 완료"; }
+    habitHead(b, h, on, sub);
+    b.addEventListener("click", () => {
+      if (h.key === "walk" && walkSource(selKey)) { location.hash = "#workout"; return; }
+      draft.habits = { ...draft.habits, [h.key]: !on }; dayChanged();
+    });
+    list.appendChild(b);
+  }
+}
+function drinkRow(h) {
+  const wrap = el("div", "row drink"); wrap.setAttribute("aria-checked", String(draft.nodrink === true));
+  const head = el("div", "drink-head"); habitHead(head, h, draft.nodrink === true); wrap.appendChild(head);
+  const seg = el("div", "seg");
+  for (const [val, txt, cls] of [[true, "지켰다", "ok"], [false, "마셨다", "no"]]) {
+    const b = el("button", cls, txt); b.id = "drink-" + cls; b.setAttribute("aria-pressed", String(draft.nodrink === val));
+    b.addEventListener("click", () => { draft.nodrink = draft.nodrink === val ? null : val; if (draft.nodrink !== false) draft.cause = null; dayChanged(); });
+    seg.appendChild(b);
+  }
+  wrap.appendChild(seg);
+  if (draft.nodrink === false) {
+    const c = el("div", "causes"); c.appendChild(el("span", "label", "무엇 때문이었나요? 하나만 고르세요"));
+    for (const cause of CAUSES) {
+      const b = el("button", "chip", cause); b.setAttribute("aria-pressed", String(draft.cause === cause));
+      b.addEventListener("click", () => { draft.cause = draft.cause === cause ? null : cause; dayChanged(); });
+      c.appendChild(b);
+    }
+    wrap.appendChild(c);
+  }
+  return wrap;
+}
+function reviewBlock(h) {
+  const wrap = el("div", "row drink"); const on = isDone(selKey, "review"); wrap.setAttribute("aria-checked", String(on));
+  const head = el("div", "drink-head"); habitHead(head, h, on); wrap.appendChild(head);
+  const r = el("div", "review");
+  r.innerHTML = `<label for="regret">오늘 후회한 일 하나</label><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다"></textarea>
+    <label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 12시·15시에만 확인"></textarea>`;
+  wrap.appendChild(r);
+  const a = r.querySelector("#regret"), b = r.querySelector("#improve");
+  a.value = draft.regret || ""; b.value = draft.improve || "";
+  const onInput = () => { draft.regret = a.value; draft.improve = b.value; queueSave("days/" + selKey, { ...draft, date: selKey }); renderHabitStats(); const ok = isDone(selKey, "review"); wrap.setAttribute("aria-checked", String(ok)); head.querySelector(".box").textContent = ok ? "✓" : ""; };
+  a.addEventListener("input", onInput); b.addEventListener("input", onInput);
+  return wrap;
+}
+const SHOULDER_QS = [
+  { key: "wallFull", q: "벽 손가락 걷기가 끝까지 되나요?", bad: false },
+  { key: "night", q: "이번 주 밤에 아파서 깨거나, 그쪽으로 눕지 못한 적이 있나요?", bad: true },
+  { key: "weak", q: "힘이 빠지거나 팔·목으로 저림이 내려간 적이 있나요?", bad: true },
+];
+function renderShoulder() {
+  const p = $("shoulderPanel"); p.hidden = dow(selKey) !== 0; if (p.hidden) return;
+  const box = $("shoulderQs"); box.textContent = "";
+  const sh = draft.shoulder || {};
+  for (const q of SHOULDER_QS) {
+    const row = el("div", "qrow"); row.appendChild(el("span", null, q.q));
+    const seg = el("div", "seg");
+    for (const [val, txt] of [[true, "예"], [false, "아니오"]]) {
+      const b = el("button", val === q.bad ? "no" : "ok", txt); b.setAttribute("aria-pressed", String(sh[q.key] === val));
+      b.addEventListener("click", () => { draft.shoulder = { ...(draft.shoulder || {}), [q.key]: sh[q.key] === val ? null : val }; dayChanged(); });
+      seg.appendChild(b);
+    }
+    row.appendChild(seg); box.appendChild(row);
+  }
+  const flagged = SHOULDER_QS.some((q) => sh[q.key] === q.bad);
+  const msg = $("shoulderMsg"); msg.textContent = "";
+  if (flagged) {
+    const w = el("div", "warn"); w.append(el("strong", null, "병원 재방문 기준에 해당합니다 · "), "진료 때 이렇게 전하세요: “범위는 정상이고 외전+외회전 자세에서만 아프다.” 달라진 점(밤 통증, 힘 빠짐 등)도 함께 말씀하세요.");
+    msg.appendChild(w);
+  } else msg.appendChild(el("p", "muted", "10초 점검입니다. 하나라도 ‘예’가 나오면 병원 재방문 기준을 안내합니다."));
+}
+function renderWeek() {
+  const t = todayKey(), monday = mondayOf(t), from = monday < startKey() ? startKey() : monday, n = Math.max(0, diffDays(from, t) + 1);
+  const box = $("week"); box.textContent = "";
+  for (const h of HABITS) {
+    let c = 0; for (let i = 0; i < n; i++) if (isDone(addDays(from, i), h.key)) c++;
+    const row = el("div", "wrow");
+    row.innerHTML = `<span></span><div class="bar"><span style="width:${n ? (c / n) * 100 : 0}%"></span></div><span class="num">${c}/${n}</span>`;
+    row.firstChild.textContent = h.name; box.appendChild(row);
+  }
+}
+function renderHeat() {
+  const t = todayKey(), first = addDays(mondayOf(t), -49);
+  const heat = $("heat"); heat.textContent = "";
+  for (let i = 0; i < 56; i++) {
+    const k = addDays(first, i), e = el("i");
+    if (k > t) e.className = "future";
+    else if (k >= startKey()) { const s = score(k); e.dataset.l = s === 0 ? 0 : s <= 2 ? 1 : s <= 4 ? 2 : s === 5 ? 3 : 4; e.title = `${labelOf(k)} · ${s}/6`; }
+    else e.title = `${labelOf(k)} · 시작 전`;
+    if (k === selKey) e.classList.add("sel");
+    heat.appendChild(e);
+  }
+  const s0 = startKey(), cp = addDays(s0, 14), n = Math.max(1, Math.min(diffDays(s0, t) + 1, 14));
+  let done = 0; for (let i = 0; i < n; i++) done += score(addDays(s0, i));
+  const pct = Math.round((done / (n * 6)) * 100);
+  $("checkpoint").innerHTML = t < cp
+    ? `1단계 점검 <strong class="num">${labelOf(cp)}</strong> · 지금까지 전체 달성률 <strong class="num">${pct}%</strong> (기준 60%)`
+    : `1단계 점검 결과: 첫 2주 전체 달성률 <strong class="num">${pct}%</strong> — ${pct >= 60 ? "6칸 유지" : "아침 루틴·혼술·회고 3칸으로 줄이기"}`;
+}
+function renderHabitStats() { renderSober(); renderWarnings(); renderWeek(); renderHeat(); }
+function renderHabits() { renderChecklist(); renderShoulder(); renderHabitStats(); }
+function dayChanged() { queueSave("days/" + selKey, { ...draft, date: selKey }); renderHabits(); }
+
+/* ================= 운동 ================= */
+const EX = {
+  chest_press: { ko: "체스트 프레스", en: "chest press", cat: "push", unit: "kg", range: [8, 12], step: 5, max: 90, note: "그립 좁게 · 팔꿈치 45도 · 팔꿈치가 몸통 선 뒤로 넘지 않는 깊이까지" },
+  overhead_press: { ko: "오버헤드 프레스", en: "overhead press", cat: "push", unit: "kg", range: [8, 12], step: 5, restricted: true, note: "어깨 중단 종목 · 4~6주 무통증 후 40kg부터 재도입" },
+  pec_fly: { ko: "펙 플라이", en: "pectoral fly", cat: "push", unit: "kg", range: [12, 15], step: 5, restricted: true, note: "어깨 중단 종목" },
+  lateral_raise: { ko: "사이드 레터럴 레이즈", en: "standing lateral raise", cat: "push", unit: "kg", range: [12, 15], step: 5, restricted: true, note: "어깨 중단 종목" },
+  arm_ext: { ko: "암 익스텐션", en: "arm extension", cat: "push", unit: "kg", range: [12, 15], step: 5 },
+  pushup: { ko: "푸쉬업", en: "push-up", cat: "push", unit: "bw", range: [15, 30], note: "바닥에서 · 팔꿈치 45도 · 푸쉬업 바는 어깨 복귀 후" },
+  row: { ko: "로우", en: "row", cat: "pull", unit: "kg", range: [8, 12], step: 5 },
+  pulldown: { ko: "풀다운", en: "pull down", cat: "pull", unit: "kg", range: [8, 12], step: 5, note: "아프지 않은 그립 폭으로" },
+  lat_machine: { ko: "랫 머신", en: "lat machine", cat: "pull", unit: "kg", range: [12, 15], step: 5 },
+  rear_delt: { ko: "리어 델트", en: "rear deltoid", cat: "pull", unit: "kg", range: [12, 15], step: 5, note: "어깨 보조 · 25kg 12회 × 3부터" },
+  arm_curl: { ko: "암 컬", en: "arm curl", cat: "pull", unit: "kg", range: [12, 15], step: 5 },
+  chinup: { ko: "친업", en: "chin-up", cat: "pull", unit: "bw", range: [3, 8], note: "손바닥이 몸 쪽 · 좁은 그립 · 첫 세트에 아프면 그날은 빼기" },
+  band_er: { ko: "밴드 외회전", en: "band external rotation", cat: "rehab", unit: "band", range: [15, 15], howto: "팔꿈치를 옆구리에 붙이고 90도로 굽힌 채, 밴드를 잡은 손을 바깥으로 천천히 벌렸다가 돌아옵니다. 팔꿈치가 몸에서 떨어지지 않게. 가장 약한 밴드로 15회 × 3, 통증이 나오기 전 지점까지만." },
+  face_pull: { ko: "밴드 페이스풀", en: "band face pull", cat: "rehab", unit: "band", range: [15, 20], howto: "철봉(헬스장에서는 케이블)에 밴드를 얼굴 높이로 걸고, 양손으로 잡아 얼굴 쪽으로 당기며 팔꿈치를 바깥으로 벌립니다. 끝에서 어깨뼈를 모으고 1초 멈춤. 아프면 당기는 높이를 가슴 쪽으로 낮추세요. 15~20회 × 3." },
+  leg_press: { ko: "시티드 레그 프레스", en: "seated leg press", cat: "legs", unit: "kg", range: [8, 12], step: 5 },
+  leg_ext: { ko: "레그 익스텐션", en: "leg extension", cat: "legs", unit: "kg", range: [12, 15], step: 5 },
+  leg_curl: { ko: "레그 컬", en: "leg curl", cat: "legs", unit: "kg", range: [12, 15], step: 5 },
+  leg_curl_drax: { ko: "레그 컬 (drax)", en: "leg curl (drax)", cat: "legs", unit: "kg", range: [12, 15], step: 5 },
+  rdl: { ko: "RDL", en: "RDL", cat: "legs", unit: "kg", range: [8, 12], step: 5, note: "무게 = 바 외 원판 합계 · 무릎 각도 고정, 엉덩이 뒤로 · 다음 날 허리가 뻐근하면 무게 유지·범위 축소" },
+  hip_add: { ko: "힙 어덕션", en: "hip adduction", cat: "legs", unit: "kg", range: [12, 15], step: 5 },
+  hip_abd: { ko: "힙 업덕션", en: "hip abduction", cat: "legs", unit: "kg", range: [12, 15], step: 5 },
+  calf_raise: { ko: "카프레이즈", en: "calf raise", cat: "legs", unit: "bw", range: [20, 30] },
+  bw_squat: { ko: "맨몸스쿼트", en: "bodyweight squat", cat: "legs", unit: "bw", range: [30, 50] },
+  crunch: { ko: "크런치", en: "crunch", cat: "core", unit: "bw", range: [25, 40] },
+  leg_raise: { ko: "레그레이즈", en: "leg raise", cat: "core", unit: "bw", range: [15, 25] },
+  plank: { ko: "플랭크 (초)", en: "plank", cat: "core", unit: "bw", range: [30, 90] },
+};
+const CARDIO_KINDS = ["러닝", "사이클(BikeErg)", "홈사이클", "경사 걷기", "산책", "수영"];
+const PLANS = {
+  home_lower: { name: "홈 하체", where: "집", ex: ["bw_squat", "calf_raise", "leg_raise", "crunch"], cardio: [{ kind: "홈사이클", min: 20 }] },
+  home_upper: { name: "홈 상체", where: "집", ex: ["pushup", "chinup", "band_er", "face_pull"] },
+  golf: { name: "골프 연습장 + 러닝", where: "연습장 · 헬스장", golf: true, warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
+  lower: { name: "헬스장 하체", where: "회사 헬스장", warm: ["사이클 10분 (하체 날은 러닝 금지)", "스트레칭 (부위당 30초 이내)"], ex: ["rdl", "leg_press", "leg_ext", "leg_curl", "hip_add"], cardio: [{ kind: "사이클(BikeErg)", min: 30 }] },
+  upper: { name: "헬스장 상체", where: "회사 헬스장", warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], ex: ["chest_press", "pulldown", "row", "rear_delt", "band_er", "face_pull"], extra: ["arm_curl", "arm_ext"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
+  walk: { name: "산책", where: "밖", cardio: [{ kind: "산책", min: 30 }] },
+  rest: { name: "휴식", rest: true },
+  cardio: { name: "유산소", where: "" },
+  home: { name: "홈트", where: "집" },
+};
+const BY_DOW = ["rest", "home_lower", "home_upper", "golf", "lower", "upper", "walk"];
+const COND = [["ok", "괜찮음"], ["sore", "어깨 불편함"], ["meds", "어깨 약 먹음"]];
+const exInfo = (id) => ({ ...(EX[id] || { ko: id, cat: "other", unit: "kg", range: [8, 12], step: 5 }), ...(exCfg[id] || {}) });
+const floorStep = (x, s) => Math.floor(x / s + 1e-9) * s;
+const ceilStep = (x, s) => Math.ceil(x / s - 1e-9) * s;
+const fmtW = (w) => (w == null ? "" : Number.isInteger(w) ? String(w) : String(Math.round(w * 10) / 10));
+
+function lastPerf(exId, beforeKey) {
+  const keys = Object.keys(sessions).filter((k) => k < beforeKey).sort().reverse();
+  for (const k of keys) {
+    const e = (sessions[k].entries || []).find((x) => x.ex === exId);
+    if (!e) continue;
+    const sets = (e.sets || []).filter((s) => s.done && s.r > 0);
+    if (sets.length) return { date: k, sets };
+  }
+  return null;
+}
+/* coaching-rules §2 + grilling fixes: short reps count as RIR 0, increase only at range top, machine steps, 10% jump → reps first, shoulder caps */
+function suggest(exId, beforeKey, condition) {
+  const ex = exInfo(exId), lp = lastPerf(exId, beforeKey), hold = condition && condition !== "ok";
+  if (ex.unit === "band") return { w: null, r: ex.range[1], sets: 3, why: `${ex.range[0] === ex.range[1] ? ex.range[0] : ex.range.join("~")}회 × 3 · 가장 약한 밴드부터` };
+  if (!lp) return { w: null, r: ex.range[1], sets: 3, why: "첫 기록 · 편한 무게로 시작" };
+  const target = Math.max(...lp.sets.map((s) => s.r));
+  if (ex.unit === "bw") {
+    const eff = lp.sets.map((s) => (s.r < target ? "0" : s.rir || "-")), zeros = eff.filter((x) => x === "0").length;
+    if (hold) return { r: target, sets: lp.sets.length, why: "컨디션 → 유지" };
+    if (zeros >= 2) return { r: target, sets: lp.sets.length, why: "여러 세트가 목표에 못 미침 → 유지" };
+    if (eff.every((x) => x === "-")) { const r = target + Math.max(1, Math.round(target * 0.1)); return { r, sets: lp.sets.length, why: `전 세트 여유 → ${r}회` }; }
+    return { r: target, sets: lp.sets.length, why: "마지막 세트만 힘듦 → 유지 (이상적)" };
+  }
+  const gap = diffDays(lp.date, beforeKey);
+  if (gap > 21) {
+    const topW0 = Math.max(...lp.sets.map((s) => s.w || 0));
+    let w0 = ex.unit === "kg" ? floorStep(topW0 * 0.9, ex.step) : null;
+    if (ex.max && w0 > ex.max) w0 = ex.max;
+    const r0 = ex.unit === "kg" ? Math.min(target, ex.range[1]) : Math.max(1, Math.round(target * 0.9));
+    return { w: w0, r: r0, sets: 3, last: lp, why: `${gap}일 공백 → 지난 무게의 90%로 다시 시작 (힘줄은 근육보다 늦게 적응)` };
+  }
+  const topW = Math.max(...lp.sets.map((s) => s.w || 0));
+  const top = lp.sets.filter((s) => (s.w || 0) === topW);
+  const tgt = Math.min(target, ex.range[1] + 3);
+  const eff = top.map((s) => (s.r < tgt ? "0" : s.rir || "-")), zeros = eff.filter((x) => x === "0").length;
+  let w = topW, r = tgt, why;
+  if (zeros >= 2) { w = floorStep(topW * 0.9, ex.step); if (w >= topW) w = topW - ex.step; why = `여러 세트 0 → 감량 (${fmtW(topW)}→${fmtW(w)})`; }
+  else if (eff.every((x) => x === "-")) {
+    if (hold) why = "컨디션 → 증량 보류, 유지";
+    else if (tgt < ex.range[1]) { r = tgt + 1; why = `전 세트 여유 → ${r}회 (구간 ${ex.range.join("~")} 상단까지 쌓기)`; }
+    else {
+      const nw = ceilStep(topW + Math.max(ex.cat === "legs" ? 5 : 2.5, ex.step), ex.step), jump = (nw - topW) / topW;
+      if (jump > 0.10 && tgt < ex.range[1] + 3) { r = tgt + 2; why = `증량 폭 ${Math.round(jump * 100)}% > 10% → 무게 대신 ${r}회`; }
+      else { w = nw; why = `전 세트 여유 → 증량 (${fmtW(topW)}→${fmtW(w)})`; }
+    }
+  } else why = "마지막 세트만 힘듦 → 유지 (이상적)";
+  if (ex.max && w > ex.max) { w = ex.max; why = `어깨 상한 ${ex.max}kg → 무게 유지, 횟수·자세에 집중`; }
+  return { w, r, sets: Math.min(5, Math.max(3, top.length + (lp.sets.length - top.length))), why, last: lp };
+}
+function newEntry(exId, condition, short) {
+  const s = suggest(exId, selKey, condition), n = short ? 3 : s.sets || 3;
+  return { ex: exId, sets: Array.from({ length: n }, () => ({ w: s.w ?? null, r: s.r ?? null, rir: null, done: false })) };
+}
+function startSession(planKey, condition) {
+  const p = PLANS[planKey] || PLANS.home, short = condition !== "ok";
+  let list = p.ex || [];
+  if (short && list.length) { const strength = list.filter((x) => exInfo(x).cat !== "rehab"); list = [...strength.slice(0, 3), ...list.filter((x) => exInfo(x).cat === "rehab")]; }
+  sess = {
+    date: selKey, plan: planKey, condition, short, warm: (p.warm || []).map(() => false),
+    entries: list.map((x) => newEntry(x, condition, short)),
+    cardio: (p.cardio || []).map((c) => ({ kind: c.kind, min: c.min, km: c.km ?? null, done: false })),
+    golf: p.golf ? { done: false, lesson: 20, practice: 40, balls: null, pain: null } : null,
+    note: "",
+  };
+  sessChanged(true);
+}
+function sessChanged(rerender) { queueSave("sessions/" + selKey, { ...sess, date: selKey }); if (rerender) renderWorkout(); else { renderLoad(); } }
+
+function renderSession() {
+  const p = $("sessionPanel"); p.textContent = "";
+  const planKey = sess ? sess.plan : BY_DOW[dow(selKey)], plan = PLANS[planKey] || PLANS.home;
+  const head = el("div", "plan-head");
+  const h = el("h2", null, sess ? plan.name : `${WD[dow(selKey)]}요일 · ${plan.name}`);
+  head.appendChild(h);
+  if (sess && sess.condition) { const c = COND.find((x) => x[0] === sess.condition); head.appendChild(el("span", "pill " + (sess.condition === "ok" ? "okp" : "warnp"), c ? c[1] + (sess.short ? " · 짧은 세션" : "") : "")); }
+  else if (sess && sess.imported) head.appendChild(el("span", "pill", "노트에서 가져옴"));
+  p.appendChild(head);
+
+  if (!sess) {
+    if (plan.rest) {
+      p.appendChild(el("p", "muted", "오늘은 쉬는 날입니다. 습관 탭의 '운동' 칸은 자동으로 완료됩니다."));
+    } else {
+      const preview = [...(plan.ex || []).map((x) => exInfo(x).ko), ...(plan.golf ? ["골프 레슨 20분 + 연습 40분"] : []), ...(plan.cardio || []).map((c) => c.kind + (c.km ? ` ${c.km}km` : ` ${c.min}분`))];
+      p.appendChild(el("p", "muted", `${plan.where ? plan.where + " · " : ""}${preview.join(" → ")}`));
+    }
+    const pick = el("div", "addrow");
+    const sel = el("select"); sel.id = "planPick"; sel.setAttribute("aria-label", "다른 운동으로 바꾸기");
+    for (const k of ["home_lower", "home_upper", "golf", "lower", "upper", "walk"]) { const o = el("option", null, PLANS[k].name); o.value = k; if (k === planKey) o.selected = true; sel.appendChild(o); }
+    if (plan.rest) { const o = el("option", null, "운동 고르기"); o.value = ""; o.selected = true; sel.prepend(o); }
+    pick.appendChild(sel); p.appendChild(pick);
+    p.appendChild(el("span", "label", "시작하기 — 오늘 어깨 컨디션은?"));
+    const cond = el("div", "cond");
+    for (const [k, txt] of COND) {
+      const b = el("button", null, txt); b.id = "start-" + k;
+      b.addEventListener("click", () => { const v = $("planPick").value; if (!v) { setStatus("운동 종류를 먼저 고르세요", true); return; } startSession(v, k); });
+      cond.appendChild(b);
+    }
+    p.appendChild(cond);
+    p.appendChild(el("p", "muted", "‘불편함’이나 ‘약 먹음’을 고르면 필수 3종목만 깔고, 무게는 올리지 않습니다."));
+    return;
+  }
+
+  if (plan.warm && plan.warm.length) {
+    const w = el("div", "warm"); w.appendChild(el("span", "label", "웜업"));
+    plan.warm.forEach((t, i) => {
+      const b = el("button", "tick"); const on = !!(sess.warm && sess.warm[i]); b.setAttribute("aria-checked", String(on)); b.setAttribute("role", "checkbox");
+      b.innerHTML = `<span class="box">${on ? "✓" : ""}</span><span></span>`; b.lastChild.textContent = t;
+      b.addEventListener("click", () => { sess.warm = sess.warm || []; sess.warm[i] = !on; sessChanged(true); });
+      w.appendChild(b);
+    });
+    p.appendChild(w);
+  }
+  if (sess.golf) p.appendChild(golfBlock());
+  (sess.entries || []).forEach((e, i) => p.appendChild(exCard(e, i)));
+
+  const add = el("div", "addrow");
+  const sel = el("select"); sel.id = "addEx"; sel.setAttribute("aria-label", "종목 추가");
+  const o0 = el("option", null, "+ 종목 추가"); o0.value = ""; sel.appendChild(o0);
+  const used = new Set((sess.entries || []).map((e) => e.ex));
+  const recent = recentExercises().filter((x) => !used.has(x));
+  const extra = (plan.extra || []).filter((x) => !used.has(x));
+  const groups = [["이 운동의 추가 종목", extra], ["최근 사용", recent.filter((x) => !extra.includes(x))], ["전체", Object.keys(EX).filter((x) => !used.has(x) && !recent.includes(x) && !extra.includes(x))]];
+  for (const [label, ids] of groups) {
+    if (!ids.length) continue; const g = el("optgroup"); g.label = label;
+    for (const id of ids) { const o = el("option", null, exInfo(id).ko + (exInfo(id).restricted ? " ⚠" : "")); o.value = id; g.appendChild(o); }
+    sel.appendChild(g);
+  }
+  sel.addEventListener("change", () => { if (!sel.value) return; sess.entries = [...(sess.entries || []), newEntry(sel.value, sess.condition, sess.short)]; sessChanged(true); });
+  add.appendChild(sel); p.appendChild(add);
+
+  const cw = el("div", "stack"); cw.appendChild(el("span", "label", "유산소 · 종류 / 분 / km"));
+  (sess.cardio || []).forEach((c, i) => cw.appendChild(cardioRow(c, i)));
+  const addC = el("button", "btn ghost", "+ 유산소 추가");
+  addC.addEventListener("click", () => { sess.cardio = [...(sess.cardio || []), { kind: "산책", min: 20, km: null, done: false }]; sessChanged(true); });
+  cw.appendChild(addC); p.appendChild(cw);
+
+  const nl = el("label", "label", "메모"); nl.htmlFor = "sessNote";
+  const note = el("textarea"); note.id = "sessNote"; note.rows = 2; note.placeholder = "예: 오른쪽 어깨 체스트프레스 마지막 세트에서 살짝"; note.value = sess.note || "";
+  note.addEventListener("input", () => { sess.note = note.value; sessChanged(false); });
+  p.append(nl, note);
+
+  const del = el("div", "confirm");
+  const db1 = el("button", "linkbtn", "이 날 기록 지우기");
+  db1.addEventListener("click", () => {
+    del.textContent = ""; del.append(el("span", null, "정말 지울까요? 되돌릴 수 없습니다."));
+    const yes = el("button", "btn danger", "지우기"), no = el("button", "btn", "취소");
+    yes.addEventListener("click", () => { queueSave("sessions/" + selKey, { __delete: true }); delete sessions[selKey]; sess = null; renderAll(); });
+    no.addEventListener("click", () => renderWorkout());
+    del.append(yes, no);
+  });
+  del.appendChild(db1); p.appendChild(del);
+}
+function golfBlock() {
+  const g = sess.golf, w = el("div", "golf ex");
+  const hd = el("div", "ex-head"); const t = el("div", "t");
+  t.append(el("div", "ex-name", "⛳ 골프 연습장"), el("div", "exnote", "레슨 20분 + 연습 40분 · 하프 스윙 위주, 숏아이언·웨지 중심 · 100개 이내 · 레슨 코치에게 어깨 상태 알리기"));
+  const done = el("button", "done", "✓"); done.setAttribute("aria-pressed", String(!!g.done)); done.setAttribute("aria-label", "골프 연습 완료");
+  done.addEventListener("click", () => { g.done = !g.done; sessChanged(true); });
+  hd.append(t, done); w.appendChild(hd);
+  const grid = el("div", "golf-grid");
+  for (const [k, lab, unit] of [["lesson", "레슨", "분"], ["practice", "연습", "분"], ["balls", "공", "개"]]) {
+    const l = el("label", null, lab); const f = el("div", "field"); const i = el("input"); i.type = "number"; i.inputMode = "numeric"; i.min = "0"; i.value = g[k] ?? ""; i.id = "golf-" + k;
+    i.addEventListener("input", () => { g[k] = i.value === "" ? null : Number(i.value); sessChanged(false); });
+    f.append(i, el("span", null, unit)); l.appendChild(f); grid.appendChild(l);
+  }
+  w.appendChild(grid);
+  if (g.balls > 100) w.appendChild(el("div", "warn", "100개를 넘었어요. 어깨가 나을 때까지는 100개 이내로."));
+  const q = el("div", "qrow"); q.appendChild(el("span", null, "스윙 중 어깨가 아팠나요?"));
+  const seg = el("div", "seg");
+  for (const [val, txt, cls] of [[true, "아팠다", "no"], [false, "괜찮았다", "ok"]]) {
+    const b = el("button", cls, txt); b.setAttribute("aria-pressed", String(g.pain === val));
+    b.addEventListener("click", () => { g.pain = g.pain === val ? null : val; sessChanged(true); });
+    seg.appendChild(b);
+  }
+  q.appendChild(seg); w.appendChild(q);
+  return w;
+}
+function exCard(e, idx) {
+  const ex = exInfo(e.ex), card = el("div", "ex" + (ex.restricted ? " restricted" : ""));
+  const s = suggest(e.ex, selKey, sess.condition);
+  const hd = el("div", "ex-head"), t = el("div", "t");
+  t.appendChild(el("div", "ex-name", ex.ko + (ex.restricted ? " ⚠" : "")));
+  if (ex.restricted) t.appendChild(el("div", "warn", "어깨 제약으로 중단한 종목입니다. " + (ex.note || "")));
+  const sg = s.w != null ? `${fmtW(s.w)}kg × ${s.r}` : s.r ? `${s.r}회` : "";
+  t.appendChild(el("div", "sugg", (sg ? "제안 " + sg + " · " : "") + s.why));
+  if (s.last) t.appendChild(el("div", "exnote", `지난번 ${shortLabel(s.last.date)}: ${s.last.sets.map((x) => (x.w != null ? fmtW(x.w) + "×" : "") + x.r + (x.rir && x.rir !== "-" ? `(${x.rir})` : "")).join(", ")}`));
+  if (ex.note && !ex.restricted) t.appendChild(el("div", "exnote", ex.note));
+  hd.appendChild(t);
+  if (ex.unit === "kg") {
+    const gear = el("button", "iconbtn", "⚙"); gear.setAttribute("aria-label", ex.ko + " 무게 단위 설정");
+    gear.addEventListener("click", () => { cfg.hidden = !cfg.hidden; });
+    hd.appendChild(gear);
+  }
+  card.appendChild(hd);
+  if (ex.howto) { const d = el("details"); d.append(el("summary", "exnote", "동작 설명"), el("div", "howto", ex.howto)); card.appendChild(d); }
+  const cfg = el("div", "cfg"); cfg.hidden = true;
+  if (ex.unit === "kg") {
+    const mk = (lab, key, val) => { const l = el("label", null, lab); const f = el("div", "field"); const i = el("input"); i.type = "number"; i.inputMode = "decimal"; i.value = val ?? ""; i.dataset.key = key; f.append(i, el("span", null, "kg")); l.appendChild(f); return l; };
+    const a = mk("무게 단위 (핀 간격)", "step", ex.step), b = mk("어깨 상한 (없으면 비움)", "max", ex.max);
+    const save = el("button", "btn", "저장");
+    save.addEventListener("click", () => {
+      const st = Number(a.querySelector("input").value) || EX[e.ex].step, mx = b.querySelector("input").value;
+      exCfg = { ...exCfg, [e.ex]: { step: st, max: mx === "" ? null : Number(mx) } };
+      queueSave("config/exercises", { overrides: exCfg }); renderWorkout();
+    });
+    cfg.append(a, b, save); card.appendChild(cfg);
+  }
+  const sets = el("div", "sets");
+  const hdr = el("div", "set hdr" + (ex.unit === "kg" ? "" : " bw"));
+  for (const t of ["", ...(ex.unit === "kg" ? ["kg"] : []), "회", "RIR  -  1  0", "완료"]) hdr.appendChild(el("span", null, t));
+  sets.appendChild(hdr);
+  e.sets.forEach((st, i) => sets.appendChild(setRow(e, st, i, ex)));
+  card.appendChild(sets);
+  const act = el("div", "ex-actions");
+  const copy = el("button", "btn", "+ 세트 (이전 세트 복사)");
+  copy.addEventListener("click", () => { const last = e.sets[e.sets.length - 1] || { w: s.w, r: s.r }; e.sets.push({ w: last.w ?? null, r: last.r ?? null, rir: null, done: false }); sessChanged(true); });
+  const rm = el("button", "btn ghost", "종목 빼기");
+  rm.addEventListener("click", () => { sess.entries.splice(idx, 1); sessChanged(true); });
+  act.append(copy, rm); card.appendChild(act);
+  return card;
+}
+function setRow(e, st, i, ex) {
+  const row = el("div", "set" + (ex.unit === "kg" ? "" : " bw") + (st.done ? " isdone" : ""));
+  row.appendChild(el("span", "idx", String(i + 1)));
+  const numField = (val, unit, label, onv) => { const f = el("div", "field"); const inp = el("input"); inp.type = "number"; inp.inputMode = "decimal"; inp.min = "0"; inp.step = "any"; inp.value = val ?? ""; inp.setAttribute("aria-label", `${ex.ko} ${i + 1}세트 ${label}`); inp.addEventListener("input", () => onv(inp.value === "" ? null : Number(inp.value))); f.appendChild(inp); if (unit) f.appendChild(el("span", null, unit)); return f; };
+  if (ex.unit === "kg") row.appendChild(numField(st.w, "", "무게(kg)", (v) => { st.w = v; sessChanged(false); }));
+  row.appendChild(numField(st.r, "", "횟수", (v) => { st.r = v; sessChanged(false); }));
+  const rir = el("div", "rir");
+  for (const v of ["-", "1", "0"]) {
+    const b = el("button", v === "0" ? "z" : "", v); b.setAttribute("aria-pressed", String(st.rir === v));
+    b.setAttribute("aria-label", v === "-" ? "여유 있었음" : v === "1" ? "마지막 반복 느려짐" : "더 못 함");
+    b.addEventListener("click", () => { st.rir = st.rir === v ? null : v; st.done = true; sessChanged(true); });
+    rir.appendChild(b);
+  }
+  row.appendChild(rir);
+  const d = el("button", "done", "✓"); d.setAttribute("aria-pressed", String(!!st.done)); d.setAttribute("aria-label", `${i + 1}세트 완료`);
+  d.addEventListener("click", () => { st.done = !st.done; sessChanged(true); });
+  row.appendChild(d);
+  return row;
+}
+function cardioRow(c, i) {
+  const row = el("div", "cardio");
+  const sel = el("select"); sel.setAttribute("aria-label", "유산소 종류");
+  for (const k of CARDIO_KINDS) { const o = el("option", null, k); o.value = k; if (k === c.kind) o.selected = true; sel.appendChild(o); }
+  sel.addEventListener("change", () => { c.kind = sel.value; sessChanged(false); });
+  const mk = (val, unit, key) => { const f = el("div", "field"); const inp = el("input"); inp.type = "number"; inp.inputMode = "decimal"; inp.min = "0"; inp.step = "any"; inp.value = val ?? ""; inp.setAttribute("aria-label", unit); inp.addEventListener("input", () => { c[key] = inp.value === "" ? null : Number(inp.value); sessChanged(false); }); f.append(inp, el("span", null, unit)); return f; };
+  const d = el("button", "done", "✓"); d.setAttribute("aria-pressed", String(!!c.done)); d.setAttribute("aria-label", "유산소 완료");
+  d.addEventListener("click", () => { c.done = !c.done; sessChanged(true); });
+  row.append(sel, mk(c.min, "분", "min"), mk(c.km, "km", "km"), d);
+  return row;
+}
+function recentExercises() {
+  const seen = []; for (const k of Object.keys(sessions).sort().reverse()) for (const e of sessions[k].entries || []) if (!seen.includes(e.ex)) seen.push(e.ex);
+  return seen.slice(0, 10);
+}
+function allSessions() { const all = { ...sessions }; if (sess) all[selKey] = sess; else delete all[selKey]; return all; }
+function renderLoad() {
+  const box = $("load"); box.textContent = "";
+  const t = todayKey(), mon = mondayOf(t), all = allSessions();
+  const wk = Object.keys(all).filter((k) => k >= mon && k <= t);
+  const gym = wk.filter((k) => ["upper", "lower"].includes(all[k].plan) && sessionActive(all[k])).length;
+  const activeDays = wk.filter((k) => sessionActive(all[k])).length;
+  const setsBy = { push: 0, pull: 0, legs: 0 };
+  let restrictedDone = [];
+  for (const k of wk) for (const e of all[k].entries || []) { const ex = exInfo(e.ex), n = (e.sets || []).filter((s) => s.done).length; if (setsBy[ex.cat] != null) setsBy[ex.cat] += n; if (ex.restricted && n) restrictedDone.push(ex.ko); }
+  const lastOf = (pred) => { const ks = Object.keys(all).filter((k) => k <= t && pred(all[k])).sort(); return ks.length ? diffDays(ks[ks.length - 1], t) : null; };
+  const hasCat = (cats) => (s) => (s.entries || []).some((e) => cats.includes(exInfo(e.ex).cat) && (e.sets || []).some((x) => x.done));
+  const lastLegs = lastOf(hasCat(["legs"])), lastUpper = lastOf(hasCat(["push", "pull"])), lastRun = lastOf((s) => (s.cardio || []).some((c) => c.done && c.kind === "러닝" && (c.km || 0) >= 3));
+  const kpis = el("div", "kpis");
+  const kpi = (val, lab, bad) => { const d = el("div", "kpi" + (bad ? " bad" : "")); d.append(el("b", null, val), el("span", null, lab)); return d; };
+  kpis.append(kpi(`${gym}/2`, "헬스장 근력 (하한 2회)", dow(t) >= 6 || dow(t) === 0 ? gym < 2 : false), kpi(`${activeDays}일`, "운동한 날"), kpi(lastRun == null ? "—" : lastRun === 0 ? "오늘" : `${lastRun}일 전`, "마지막 러닝 5km", lastRun != null && lastRun > 7));
+  box.appendChild(kpis);
+  const bars = el("div", "week");
+  for (const [k, lab] of [["legs", "하체 세트"], ["pull", "당기기 세트"], ["push", "밀기 세트"]]) {
+    const n = setsBy[k], row = el("div", "wrow");
+    row.innerHTML = `<span></span><div class="bar band${n > 20 ? " over" : ""}"><span style="width:${Math.min(100, (n / 20) * 100)}%"></span></div><span class="num">${n}/10~20</span>`;
+    row.firstChild.textContent = lab; bars.appendChild(row);
+  }
+  box.appendChild(bars);
+  const warns = [];
+  if (lastLegs != null && lastLegs >= 7) warns.push(`하체를 ${lastLegs}일째 안 했어요. 목요일 하체가 1순위입니다.`);
+  if (lastUpper != null && lastUpper >= 7) warns.push(`상체를 ${lastUpper}일째 안 했어요.`);
+  if (restrictedDone.length) warns.push(`이번 주에 어깨 중단 종목을 했어요: ${[...new Set(restrictedDone)].join(", ")}`);
+  const shortOnes = wk.filter((k) => ["upper", "lower"].includes(all[k].plan) && all[k].condition === "ok" && sessionActive(all[k]) && (all[k].entries || []).filter((e) => exInfo(e.ex).cat !== "rehab" && (e.sets || []).some((s) => s.done)).length <= 2 && k < t);
+  if (shortOnes.length) warns.push(`종목 2개 이하로 끝난 세션: ${shortOnes.map(shortLabel).join(", ")} — 컨디션이 안 좋은 날엔 시작할 때 ‘불편함’을 고르면 짧은 세션으로 계획됩니다.`);
+  const painDays = Object.keys(all).filter((k) => k > addDays(t, -28) && all[k].golf && all[k].golf.pain === true);
+  if (painDays.length >= 2) warns.push(`최근 4주 골프 중 어깨 통증 ${painDays.length}회. 하프 스윙을 지키고, 계속되면 진료 때 함께 말씀하세요.`);
+  for (const w of warns) box.appendChild(el("div", "warn", w));
+  if (!warns.length && loaded) box.appendChild(el("p", "muted", "경고 없음. 이번 주 계획대로 가고 있습니다."));
+}
+function renderHist() {
+  const box = $("hist"); box.textContent = "";
+  const all = allSessions(), keys = Object.keys(all).sort().reverse().slice(0, 10);
+  if (!keys.length) { box.appendChild(el("p", "muted", loaded ? "아직 세션이 없습니다. 위에서 오늘 운동을 시작하세요." : "기록을 불러오는 중…")); return; }
+  for (const k of keys) {
+    const s = all[k], b = el("button");
+    const names = (s.entries || []).filter((e) => (e.sets || []).some((x) => x.done)).map((e) => exInfo(e.ex).ko);
+    const car = (s.cardio || []).filter((c) => c.done).map((c) => c.kind + (c.km ? ` ${fmtW(c.km)}km` : ""));
+    const golf = s.golf && s.golf.done ? ["골프"] : [];
+    b.append(el("span", "d", shortLabel(k)), el("span", null, `${(PLANS[s.plan] || PLANS.home).name}${s.short ? " (짧게)" : ""} · ${[...golf, ...names, ...car].join(", ") || "기록 없음"}`));
+    b.addEventListener("click", () => { goTo(k); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    box.appendChild(b);
+  }
+}
+function exportMarkdown() {
+  const t = todayKey(), from = addDays(t, -28), all = allSessions();
+  const lines = [`# 운동 기록 (${from} ~ ${t})`, "", "> 표기: `종목 무게kg × 횟수 (RIR)`", ""];
+  for (const k of Object.keys(all).filter((x) => x >= from && x <= t).sort()) {
+    const s = all[k]; if (!sessionActive(s)) continue;
+    const cond = s.condition && s.condition !== "ok" ? ` — ${COND.find((c) => c[0] === s.condition)[1]}` : "";
+    lines.push(`## ${k} (${(PLANS[s.plan] || PLANS.home).name})${cond}${s.short ? " · 짧은 세션" : ""}`);
+    if (s.golf && s.golf.done) lines.push(`- 골프 레슨 ${s.golf.lesson ?? "?"}분 / 연습 ${s.golf.practice ?? "?"}분 / ${s.golf.balls ?? "?"}개 / 어깨 통증 ${s.golf.pain === true ? "있음" : s.golf.pain === false ? "없음" : "미기록"}`);
+    for (const e of s.entries || []) {
+      const sets = (e.sets || []).filter((x) => x.done); if (!sets.length) continue;
+      lines.push(`- ${exInfo(e.ex).en} ${sets.map((x) => (x.w != null ? fmtW(x.w) + "×" : "") + x.r + (x.rir && x.rir !== "-" ? `(${x.rir})` : "")).join(", ")}`);
+    }
+    for (const c of (s.cardio || []).filter((x) => x.done)) lines.push(`- ${c.kind} ${c.min ?? "?"}분${c.km ? ` ${fmtW(c.km)}km` : ""}`);
+    if (s.note) lines.push(`- 메모: ${s.note}`);
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+function renderWorkout() { renderSession(); renderLoad(); renderHist(); }
+
+/* ================= frame ================= */
+function renderDate() {
+  $("dateLabel").textContent = labelOf(selKey) + (selKey === todayKey() ? " · 오늘" : "");
+  $("nextBtn").disabled = selKey >= todayKey();
+  $("todayBtn").hidden = selKey === todayKey();
+}
+function renderAll() { renderDate(); renderHabits(); renderWorkout(); }
+function goTo(k) {
+  flushAll();
+  selKey = k; draft = clone(days[k] || emptyDay(k)); sess = sessions[k] ? clone(sessions[k]) : null;
+  renderAll();
+}
+function route() {
+  view = location.hash === "#workout" ? "workout" : "habits";
+  $("viewHabits").hidden = view !== "habits"; $("viewWorkout").hidden = view !== "workout";
+  $("tabHabits").setAttribute("aria-current", view === "habits" ? "page" : "false");
+  $("tabWorkout").setAttribute("aria-current", view === "workout" ? "page" : "false");
+  if (view === "habits") renderHabits(); else renderWorkout();
+}
+window.addEventListener("hashchange", route);
+$("prevBtn").addEventListener("click", () => goTo(addDays(selKey, -1)));
+$("nextBtn").addEventListener("click", () => { if (selKey < todayKey()) goTo(addDays(selKey, 1)); });
+$("todayBtn").addEventListener("click", () => goTo(todayKey()));
+$("planEditBtn").addEventListener("click", () => { $("planInput").value = config.ifThen || DEFAULTS.ifThen; $("planView").hidden = true; $("planForm").hidden = false; $("planInput").focus(); });
+$("planForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("planInput").value.trim(); $("planView").hidden = false; $("planForm").hidden = true;
+  if (!v) return;
+  config = { ...config, ifThen: v }; renderSober();
+  queueSave("config/main", { startDate: startKey(), soberSince: config.soberSince || DEFAULTS.soberSince, ifThen: v });
+});
+$("exportBtn").addEventListener("click", async () => {
+  const md = exportMarkdown(), box = $("exportBox"); box.value = md; box.hidden = false;
+  try { await navigator.clipboard.writeText(md); setStatus("복사했어요"); } catch { box.focus(); box.select(); setStatus("자동 복사가 막혀 있어요. 선택된 글을 길게 눌러 복사하세요.", true); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushAll(); });
+
+// restore anything saved on this device but not yet uploaded
+for (const k of lsKeys()) if (k.startsWith("pending:")) { const body = lsGet(k); if (body) pending.set(k.slice(8), body); }
+for (const [path, body] of pending) {
+  if (path === "days/" + selKey) draft = clone(body);
+  if (path === "sessions/" + selKey && !body.__delete) sess = clone(body);
+}
+route(); renderAll();
+
+(async () => {
+  db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db) { setStatus("기록 저장소에 연결할 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.", true); return; }
+  if (pending.size) flushAll();
+  const slow = setTimeout(() => setStatus("기록을 아직 불러오지 못했어요. 신호가 약한 것 같습니다.", true), 10000);
+  const editing = () => { const a = document.activeElement; return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"); };
+  db.doc("config/main").onSnapshot((snap) => { if (snap.exists) { config = { ...DEFAULTS, ...snap.data() }; renderHabitStats(); } }, () => {});
+  db.doc("config/exercises").onSnapshot((snap) => { if (snap.exists) { exCfg = (snap.data().overrides) || {}; if (!editing()) renderWorkout(); } }, () => {});
+  let gotDays = false, gotSess = false;
+  const ready = (meta) => { if (!meta.fromCache && gotDays && gotSess) { clearTimeout(slow); if (!loaded) { loaded = true; if (!pending.size) setStatus(""); } } };
+  db.collection("days").onSnapshot((snap) => {
+    days = {}; snap.docs.forEach((d) => { days[d.id] = d.data(); }); if (!snap.metadata.fromCache) gotDays = true;
+    if (!pending.has("days/" + selKey) && !editing()) draft = clone(days[selKey] || emptyDay(selKey));
+    ready(snap.metadata);
+    if (editing()) renderHabitStats(); else renderHabits();
+  }, () => { clearTimeout(slow); setStatus("습관 기록을 불러오지 못했어요. 페이지를 다시 열어 주세요.", true); });
+  db.collection("sessions").onSnapshot((snap) => {
+    sessions = {}; snap.docs.forEach((d) => { sessions[d.id] = d.data(); }); if (!snap.metadata.fromCache) gotSess = true;
+    if (!pending.has("sessions/" + selKey) && !editing()) sess = sessions[selKey] ? clone(sessions[selKey]) : null;
+    ready(snap.metadata);
+    if (editing()) { renderLoad(); renderHabitStats(); } else { renderWorkout(); renderHabits(); }
+  }, () => { clearTimeout(slow); setStatus("운동 기록을 불러오지 못했어요. 페이지를 다시 열어 주세요.", true); });
+})();
+</script>
+
+<script>
+(function () {
+  const msg = (t) => { document.getElementById("backupMsg").textContent = t; };
+  document.getElementById("backupSave").addEventListener("click", () => {
+    const blob = new Blob([window.h6Backup.dump()], { type: "application/json" });
+    const a = document.createElement("a");
+    const d = new Date(); const p = (n) => String(n).padStart(2, "0");
+    a.href = URL.createObjectURL(blob); a.download = `하루여섯칸-백업-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    msg("백업 파일을 저장했어요.");
+  });
+  document.getElementById("backupFile").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { window.h6Backup.restore(await f.text()); } catch (err) { msg(err.message || "파일을 읽지 못했어요."); }
+  });
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+})();
+</script>
+</body>
+</html>

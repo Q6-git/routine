@@ -38,7 +38,7 @@
 
 ### 다음에 할 일
 
-- `routine` 저장소에 PWA로 직접 개발 (바닐라 JS + Web Components, product-builder-lecture와 같은 스택)
+- PWA 버전: `pwa/` 뼈대 완료 (오프라인·설치·기기 백업). Firebase 배포와 Firestore 동기화는 남음 — `pwa/README.md`
 - AI PT: 운동 탭으로 v1 완료 (아래)
 - v2: 캘린더 연동으로 계획 대비 실행률
 
