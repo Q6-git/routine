@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: one narrow column, two tabs. 습관 = 22:00 check-in (sober counter, six boxes, week, 8-week grid).
+/* Layout: one narrow column, two tabs. 습관 = 22:00 check-in (one-line sober counter, six boxes first, then 4-week drink strip, week, 8-week grid).
    운동 = gym-floor logger (today's template, set rows with RIR buttons, suggestions) above the week's training load. */
 :root {
   --bg: #F2F4F7;
@@ -73,14 +73,17 @@ header { display: flex; flex-direction: column; gap: 10px; }
 
 /* sober hero */
 .sober { background: var(--accent-soft); border-color: transparent; }
-.sober-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.sober-count { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; color: var(--accent); font-weight: 700; }
-.sober-unit { font-size: 1.05rem; font-weight: 600; }
-.sober-since { color: var(--muted); font-size: 0.85rem; width: 100%; }
+.sober-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; }
+.sober-line .label { color: var(--accent); }
+.sober-count { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--accent); font-weight: 700; }
+.sober-unit { font-size: 0.95rem; font-weight: 600; margin-left: 2px; }
+.sober-since { color: var(--muted); font-size: 0.8rem; margin-left: auto; }
+.sober-today { font-weight: 600; color: var(--fg); }
 .strip { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; }
 .strip i { aspect-ratio: 1; border-radius: 3px; background: var(--off); display: block; max-width: 100%; }
 .strip i.sober { background: var(--accent); }
 .strip i.drank { background: var(--warn); }
+.strip i.missing { background: color-mix(in srgb, var(--warn) 45%, var(--off)); }
 .strip i.today { outline: 2px solid var(--fg); outline-offset: 1px; }
 .strip-legend { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); }
 .plan { display: flex; gap: 10px; align-items: flex-start; border-top: 1px dashed var(--accent); padding-top: 12px; }
@@ -167,6 +170,8 @@ textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; borde
 .exnote { font-size: 0.78rem; color: var(--muted); }
 .howto { font-size: 0.82rem; color: var(--fg); background: var(--off); border-radius: 8px; padding: 8px 10px; }
 .iconbtn { border: none; background: none; color: var(--muted); padding: 2px 6px; font-size: 0.9rem; }
+.iconbtn.mv { border: 1px solid var(--line); border-radius: 8px; width: 32px; height: 32px; padding: 0; font-size: 1rem; }
+.iconbtn:disabled { opacity: 0.3; cursor: default; }
 .sets { display: flex; flex-direction: column; gap: 6px; }
 .set { display: grid; grid-template-columns: 1.1em minmax(0, 1fr) minmax(0, 0.8fr) auto 38px; gap: 5px; align-items: center; }
 @media (max-width: 380px) { .ex { padding: 10px; } #sessionPanel { padding: 12px; } .rir { grid-template-columns: repeat(3, 28px); } }
@@ -231,23 +236,11 @@ select { border: 1px solid var(--line); background: var(--surface); border-radiu
 
   <!-- ===================== 습관 ===================== -->
   <div id="viewHabits" class="stack" style="gap:20px">
-    <section class="panel sober" aria-labelledby="soberTitle">
-      <div class="sober-top">
-        <span class="label" id="soberTitle" style="width:100%">혼술 안 한 지</span>
-        <span class="sober-count num" id="soberCount">—</span><span class="sober-unit">일째</span>
-        <span class="sober-since" id="soberSince"></span>
-      </div>
-      <div class="strip" id="strip" aria-label="최근 28일 혼술 기록"></div>
-      <div class="strip-legend"><span>4주 전</span><span><span style="color:var(--accent)">■</span> 안 마심 · <span style="color:var(--warn)">■</span> 마심</span><span>오늘</span></div>
-      <div class="plan" id="planView">
-        <p><span class="label">술 생각나면</span><span id="planText">0.00 한 캔 마신다</span></p>
-        <button class="linkbtn" id="planEditBtn">고치기</button>
-      </div>
-      <form class="plan-edit" id="planForm" hidden>
-        <input id="planInput" maxlength="80" aria-label="술 생각날 때 할 행동">
-        <button type="submit">저장</button>
-      </form>
-    </section>
+    <div class="sober-line" aria-live="polite">
+      <span class="label">혼술 안 한 지</span>
+      <span><span class="sober-count num" id="soberCount">—</span><span class="sober-unit">일째</span></span>
+      <span class="sober-since"><span id="soberSince"></span> <span id="soberToday" class="sober-today"></span></span>
+    </div>
 
     <div id="warnings" class="checklist"></div>
 
@@ -256,10 +249,18 @@ select { border: 1px solid var(--line); background: var(--surface); border-radiu
       <div class="checklist" id="checklist"></div>
     </section>
 
-    <section class="panel" id="shoulderPanel" aria-labelledby="shoulderTitle" hidden>
-      <h2 id="shoulderTitle">주간 어깨 점검</h2>
-      <div class="stack" id="shoulderQs"></div>
-      <div id="shoulderMsg"></div>
+    <section class="panel" aria-labelledby="soberTitle">
+      <h2 id="soberTitle">혼술 최근 4주</h2>
+      <div class="strip" id="strip" aria-label="최근 28일 혼술 기록"></div>
+      <div class="strip-legend"><span>4주 전</span><span><span style="color:var(--accent)">■</span> 안 마심 · <span style="color:var(--warn)">■</span> 마심·기록 없음</span><span>오늘</span></div>
+      <div class="plan" id="planView">
+        <p><span class="label">술 생각나면</span><span id="planText">0.00 한 캔 마신다</span></p>
+        <button class="linkbtn" id="planEditBtn">고치기</button>
+      </div>
+      <form class="plan-edit" id="planForm" hidden>
+        <input id="planInput" maxlength="80" aria-label="술 생각날 때 할 행동">
+        <button type="submit">저장</button>
+      </form>
     </section>
 
     <section class="panel" aria-labelledby="weekTitle">
@@ -304,12 +305,12 @@ select { border: 1px solid var(--line); background: var(--surface); border-radiu
 <script>
 /* ================= shared ================= */
 const HABITS = [
-  { key: "vision",  name: "이상적인 하루 상상", min: "기상 후 1분", when: "아침" },
-  { key: "affirm",  name: "긍정 확언 필사", min: "3줄 · 갤럭시탭 삼성 노트", when: "아침" },
-  { key: "read",    name: "독서", min: "1쪽", when: "언제든" },
-  { key: "walk",    name: "운동", min: "오늘 일정 무엇이든 · 또는 산책·사이클 10분 · 일요일은 휴식", when: "언제든" },
-  { key: "nodrink", name: "혼술 안 하기", min: "혼자 마신 술 0잔", when: "저녁" },
-  { key: "review",  name: "저녁 회고", min: "후회 1줄 + 개선 1줄", when: "저녁" },
+  { key: "vision",  name: "상상 1분", min: "기상 후 이상적인 하루", when: "아침" },
+  { key: "affirm",  name: "확언 3줄", min: "갤럭시탭 삼성 노트에 필사", when: "아침" },
+  { key: "read",    name: "독서 1쪽", min: "한 쪽이면 충분", when: "언제든" },
+  { key: "walk",    name: "움직이기 10분", min: "운동 일정 무엇이든 · 일요일은 휴식", when: "언제든" },
+  { key: "nodrink", name: "혼술 0잔", min: "체크 안 하면 마신 날로 셈", when: "저녁" },
+  { key: "review",  name: "회고 2줄", min: "후회 1줄 + 개선 1줄", when: "저녁" },
 ];
 const CAUSES = ["주가", "스트레스", "피곤", "습관적", "기타"];
 const DEFAULTS = { startDate: "2026-11-05", soberSince: "2026-11-03", ifThen: "0.00 한 캔 마신다" };
@@ -334,7 +335,7 @@ const lsDel = (k) => { try { localStorage.removeItem(k); } catch {} };
 const lsKeys = () => { try { return Object.keys(localStorage); } catch { return []; } };
 
 let db = null, loaded = false;
-let days = {}, sessions = {}, config = { ...DEFAULTS }, exCfg = {};
+let days = {}, sessions = {}, config = { ...DEFAULTS }, exCfg = {}, exOrder = {};
 let selKey = todayKey();
 const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "" });
 let draft = emptyDay(selKey);     // habits doc for selKey
@@ -390,31 +391,36 @@ function isDone(k, key) {
 const score = (k) => HABITS.reduce((s, h) => s + (isDone(k, h.key) ? 1 : 0), 0);
 const startKey = () => config.startDate || DEFAULTS.startDate;
 
+/* 혼술: "지켰다"를 누른 날만 안 마신 날. 추적 시작일 이후 지난 날에 기록이 없으면 마신 날로 센다. 오늘은 아직 끝나지 않았으니 기록 전까지 보류. */
+function drankOn(k) {
+  const day = dayData(k), t = todayKey();
+  if (day && day.nodrink === false) return true;
+  if (day && day.nodrink === true) return false;
+  return k >= startKey() && k < t;
+}
 function streakStart() {
-  const t = todayKey(); let lastDrink = null;
-  const all = { ...days, [selKey]: draft };
-  for (const k in all) if (all[k] && all[k].nodrink === false && k <= t && (!lastDrink || k > lastDrink)) lastDrink = k;
-  const base = config.soberSince || DEFAULTS.soberSince;
-  if (lastDrink && lastDrink >= base) return lastDrink === t ? null : addDays(lastDrink, 1);
+  const t = todayKey(), base = config.soberSince || DEFAULTS.soberSince;
+  for (let k = t; k >= base; k = addDays(k, -1)) if (drankOn(k)) return k === t ? null : addDays(k, 1);
   return base;
 }
 function soberState(k) {
   const day = dayData(k);
-  if (day && day.nodrink === false) return "drank";
+  if (drankOn(k)) return day && day.nodrink === false ? "drank" : "missing";
   if (day && day.nodrink === true) return "sober";
-  const since = streakStart();
-  return since && k >= since && k <= todayKey() ? "sober" : "none";
+  return "none";
 }
 function renderSober() {
   const t = todayKey(), since = streakStart();
   if (!since) { $("soberCount").textContent = "0"; $("soberSince").textContent = "오늘 마셨다고 기록했어요. 내일 1일째부터 다시 셉니다."; }
   else { $("soberCount").textContent = String(diffDays(since, t) + 1); $("soberSince").textContent = `${labelOf(since)}부터`; }
+  const tk = dayData(t);
+  $("soberToday").textContent = tk && tk.nodrink === true ? "오늘 지킴" : tk && tk.nodrink === false ? "" : "오늘 기록 전";
   const strip = $("strip"); strip.textContent = "";
   for (let i = 27; i >= 0; i--) {
     const k = addDays(t, -i), e = el("i"), s = soberState(k);
     if (s !== "none") e.className = s;
     if (i === 0) e.classList.add("today");
-    e.title = `${labelOf(k)} · ${s === "sober" ? "안 마심" : s === "drank" ? "마심" : "기록 없음"}`;
+    e.title = `${labelOf(k)} · ${s === "sober" ? "안 마심" : s === "drank" ? "마심" : s === "missing" ? "기록 없음 → 마신 날로 셈" : "기록 전"}`;
     strip.appendChild(e);
   }
   $("planText").textContent = config.ifThen || DEFAULTS.ifThen;
@@ -426,7 +432,7 @@ function renderWarnings() {
   const missed = HABITS.filter((h) => h.key !== "nodrink" && !isDone(y1, h.key) && !isDone(y2, h.key));
   if (!missed.length) return;
   const div = el("div", "warn"), s = el("strong", null, "2일 연속 빠짐 · ");
-  div.append(s, `${missed.map((h) => h.name).join(", ")} — 오늘은 최소 기준만이라도: ${missed.map((h) => h.min.split(" · ")[0]).join(" / ")}`);
+  div.append(s, `${missed.map((h) => h.name).join(" · ")} — 오늘은 이것만이라도`);
   box.appendChild(div);
 }
 function habitHead(wrap, h, on, sub) {
@@ -452,7 +458,8 @@ function renderChecklist() {
 }
 function drinkRow(h) {
   const wrap = el("div", "row drink"); wrap.setAttribute("aria-checked", String(draft.nodrink === true));
-  const head = el("div", "drink-head"); habitHead(head, h, draft.nodrink === true); wrap.appendChild(head);
+  const missing = draft.nodrink == null && drankOn(selKey);
+  const head = el("div", "drink-head"); habitHead(head, h, draft.nodrink === true, missing ? "기록 없음 → 마신 날로 셈 · 안 마셨다면 ‘지켰다’를 누르세요" : null); wrap.appendChild(head);
   const seg = el("div", "seg");
   for (const [val, txt, cls] of [[true, "지켰다", "ok"], [false, "마셨다", "no"]]) {
     const b = el("button", cls, txt); b.id = "drink-" + cls; b.setAttribute("aria-pressed", String(draft.nodrink === val));
@@ -484,32 +491,6 @@ function reviewBlock(h) {
   a.addEventListener("input", onInput); b.addEventListener("input", onInput);
   return wrap;
 }
-const SHOULDER_QS = [
-  { key: "wallFull", q: "벽 손가락 걷기가 끝까지 되나요?", bad: false },
-  { key: "night", q: "이번 주 밤에 아파서 깨거나, 그쪽으로 눕지 못한 적이 있나요?", bad: true },
-  { key: "weak", q: "힘이 빠지거나 팔·목으로 저림이 내려간 적이 있나요?", bad: true },
-];
-function renderShoulder() {
-  const p = $("shoulderPanel"); p.hidden = dow(selKey) !== 0; if (p.hidden) return;
-  const box = $("shoulderQs"); box.textContent = "";
-  const sh = draft.shoulder || {};
-  for (const q of SHOULDER_QS) {
-    const row = el("div", "qrow"); row.appendChild(el("span", null, q.q));
-    const seg = el("div", "seg");
-    for (const [val, txt] of [[true, "예"], [false, "아니오"]]) {
-      const b = el("button", val === q.bad ? "no" : "ok", txt); b.setAttribute("aria-pressed", String(sh[q.key] === val));
-      b.addEventListener("click", () => { draft.shoulder = { ...(draft.shoulder || {}), [q.key]: sh[q.key] === val ? null : val }; dayChanged(); });
-      seg.appendChild(b);
-    }
-    row.appendChild(seg); box.appendChild(row);
-  }
-  const flagged = SHOULDER_QS.some((q) => sh[q.key] === q.bad);
-  const msg = $("shoulderMsg"); msg.textContent = "";
-  if (flagged) {
-    const w = el("div", "warn"); w.append(el("strong", null, "병원 재방문 기준에 해당합니다 · "), "진료 때 이렇게 전하세요: “범위는 정상이고 외전+외회전 자세에서만 아프다.” 달라진 점(밤 통증, 힘 빠짐 등)도 함께 말씀하세요.");
-    msg.appendChild(w);
-  } else msg.appendChild(el("p", "muted", "10초 점검입니다. 하나라도 ‘예’가 나오면 병원 재방문 기준을 안내합니다."));
-}
 function renderWeek() {
   const t = todayKey(), monday = mondayOf(t), from = monday < startKey() ? startKey() : monday, n = Math.max(0, diffDays(from, t) + 1);
   const box = $("week"); box.textContent = "";
@@ -539,7 +520,7 @@ function renderHeat() {
     : `1단계 점검 결과: 첫 2주 전체 달성률 <strong class="num">${pct}%</strong> — ${pct >= 60 ? "6칸 유지" : "아침 루틴·혼술·회고 3칸으로 줄이기"}`;
 }
 function renderHabitStats() { renderSober(); renderWarnings(); renderWeek(); renderHeat(); }
-function renderHabits() { renderChecklist(); renderShoulder(); renderHabitStats(); }
+function renderHabits() { renderChecklist(); renderHabitStats(); }
 function dayChanged() { queueSave("days/" + selKey, { ...draft, date: selKey }); renderHabits(); }
 
 /* ================= 운동 ================= */
@@ -576,7 +557,7 @@ const PLANS = {
   home_lower: { name: "홈 하체", where: "집", ex: ["bw_squat", "calf_raise", "leg_raise", "crunch"], cardio: [{ kind: "홈사이클", min: 20 }] },
   home_upper: { name: "홈 상체", where: "집", ex: ["pushup", "chinup", "band_er", "face_pull"] },
   golf: { name: "골프 연습장 + 러닝", where: "연습장 · 헬스장", golf: true, warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
-  lower: { name: "헬스장 하체", where: "회사 헬스장", warm: ["사이클 10분 (하체 날은 러닝 금지)", "스트레칭 (부위당 30초 이내)"], ex: ["rdl", "leg_press", "leg_ext", "leg_curl", "hip_add"], cardio: [{ kind: "사이클(BikeErg)", min: 30 }] },
+  lower: { name: "헬스장 하체", where: "회사 헬스장", warm: ["러닝 또는 사이클 10분 (가볍게, 대화 가능한 속도)", "스트레칭 (부위당 30초 이내)"], ex: ["rdl", "leg_press", "leg_ext", "leg_curl", "hip_add"], cardio: [{ kind: "사이클(BikeErg)", min: 30 }] },
   upper: { name: "헬스장 상체", where: "회사 헬스장", warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], ex: ["chest_press", "pulldown", "row", "rear_delt", "band_er", "face_pull"], extra: ["arm_curl", "arm_ext"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
   walk: { name: "산책", where: "밖", cardio: [{ kind: "산책", min: 30 }] },
   rest: { name: "휴식", rest: true },
@@ -585,6 +566,18 @@ const PLANS = {
 };
 const BY_DOW = ["rest", "home_lower", "home_upper", "golf", "lower", "upper", "walk"];
 const COND = [["ok", "괜찮음"], ["sore", "어깨 불편함"], ["meds", "어깨 약 먹음"]];
+const saveExCfg = () => queueSave("config/exercises", { overrides: exCfg, order: exOrder });
+/* 사용자가 바꾼 종목 순서(계획별로 기억). 기억에 없는 종목은 원래 순서대로 뒤에 둔다. */
+function orderFor(planKey, list) {
+  const o = exOrder[planKey] || [], pos = (x) => { const i = o.indexOf(x); return i < 0 ? 1e6 + list.indexOf(x) : i; };
+  return [...list].sort((a, b) => pos(a) - pos(b));
+}
+function moveEntry(idx, dir) {
+  const j = idx + dir, es = sess.entries; if (j < 0 || j >= es.length) return;
+  [es[idx], es[j]] = [es[j], es[idx]];
+  exOrder = { ...exOrder, [sess.plan]: es.map((e) => e.ex) }; saveExCfg();
+  sessChanged(true);
+}
 const exInfo = (id) => ({ ...(EX[id] || { ko: id, cat: "other", unit: "kg", range: [8, 12], step: 5 }), ...(exCfg[id] || {}) });
 const floorStep = (x, s) => Math.floor(x / s + 1e-9) * s;
 const ceilStep = (x, s) => Math.ceil(x / s - 1e-9) * s;
@@ -647,6 +640,7 @@ function startSession(planKey, condition) {
   const p = PLANS[planKey] || PLANS.home, short = condition !== "ok";
   let list = p.ex || [];
   if (short && list.length) { const strength = list.filter((x) => exInfo(x).cat !== "rehab"); list = [...strength.slice(0, 3), ...list.filter((x) => exInfo(x).cat === "rehab")]; }
+  list = orderFor(planKey, list);
   sess = {
     date: selKey, plan: planKey, condition, short, warm: (p.warm || []).map(() => false),
     entries: list.map((x) => newEntry(x, condition, short)),
@@ -670,7 +664,7 @@ function renderSession() {
 
   if (!sess) {
     if (plan.rest) {
-      p.appendChild(el("p", "muted", "오늘은 쉬는 날입니다. 습관 탭의 '운동' 칸은 자동으로 완료됩니다."));
+      p.appendChild(el("p", "muted", "오늘은 쉬는 날입니다. 습관 탭의 '움직이기 10분' 칸은 자동으로 완료됩니다."));
     } else {
       const preview = [...(plan.ex || []).map((x) => exInfo(x).ko), ...(plan.golf ? ["골프 레슨 20분 + 연습 40분"] : []), ...(plan.cardio || []).map((c) => c.kind + (c.km ? ` ${c.km}km` : ` ${c.min}분`))];
       p.appendChild(el("p", "muted", `${plan.where ? plan.where + " · " : ""}${preview.join(" → ")}`));
@@ -778,6 +772,13 @@ function exCard(e, idx) {
   if (s.last) t.appendChild(el("div", "exnote", `지난번 ${shortLabel(s.last.date)}: ${s.last.sets.map((x) => (x.w != null ? fmtW(x.w) + "×" : "") + x.r + (x.rir && x.rir !== "-" ? `(${x.rir})` : "")).join(", ")}`));
   if (ex.note && !ex.restricted) t.appendChild(el("div", "exnote", ex.note));
   hd.appendChild(t);
+  const n = sess.entries.length;
+  for (const [dir, sym, word] of [[-1, "↑", "위로"], [1, "↓", "아래로"]]) {
+    const mv = el("button", "iconbtn mv", sym); mv.setAttribute("aria-label", `${ex.ko} ${word}`);
+    if (idx + dir < 0 || idx + dir >= n) mv.disabled = true;
+    mv.addEventListener("click", () => moveEntry(idx, dir));
+    hd.appendChild(mv);
+  }
   if (ex.unit === "kg") {
     const gear = el("button", "iconbtn", "⚙"); gear.setAttribute("aria-label", ex.ko + " 무게 단위 설정");
     gear.addEventListener("click", () => { cfg.hidden = !cfg.hidden; });
@@ -793,7 +794,7 @@ function exCard(e, idx) {
     save.addEventListener("click", () => {
       const st = Number(a.querySelector("input").value) || EX[e.ex].step, mx = b.querySelector("input").value;
       exCfg = { ...exCfg, [e.ex]: { step: st, max: mx === "" ? null : Number(mx) } };
-      queueSave("config/exercises", { overrides: exCfg }); renderWorkout();
+      saveExCfg(); renderWorkout();
     });
     cfg.append(a, b, save); card.appendChild(cfg);
   }
@@ -966,7 +967,7 @@ route(); renderAll();
   const slow = setTimeout(() => setStatus("기록을 아직 불러오지 못했어요. 신호가 약한 것 같습니다.", true), 10000);
   const editing = () => { const a = document.activeElement; return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"); };
   db.doc("config/main").onSnapshot((snap) => { if (snap.exists) { config = { ...DEFAULTS, ...snap.data() }; renderHabitStats(); } }, () => {});
-  db.doc("config/exercises").onSnapshot((snap) => { if (snap.exists) { exCfg = (snap.data().overrides) || {}; if (!editing()) renderWorkout(); } }, () => {});
+  db.doc("config/exercises").onSnapshot((snap) => { if (snap.exists) { exCfg = (snap.data().overrides) || {}; exOrder = (snap.data().order) || {}; if (!editing()) renderWorkout(); } }, () => {});
   let gotDays = false, gotSess = false;
   const ready = (meta) => { if (!meta.fromCache && gotDays && gotSess) { clearTimeout(slow); if (!loaded) { loaded = true; if (!pending.size) setStatus(""); } } };
   db.collection("days").onSnapshot((snap) => {

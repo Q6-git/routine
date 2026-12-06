@@ -131,7 +131,8 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
   // ---------- 3. habit check-in saves and survives reload ----------
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
-    let p = await open(browser, { ctx });
+    let p = await open(browser, { ctx, seed: { "days/2026-11-05": { nodrink: true, habits: {} } } });
+    ok("checklist comes before the drink strip", await p.evaluate(() => !!($("checklist").compareDocumentPosition($("strip")) & Node.DOCUMENT_POSITION_FOLLOWING)));
     ok("sober counter shows day 4 on 11/6", (await p.textContent("#soberCount")) === "4", await p.textContent("#soberCount"));
     await p.click("#h-read"); await settle(p);
     ok("tapping 독서 writes days/2026-11-06", (await store(p, "days/2026-11-06"))?.habits?.read === true);
@@ -207,7 +208,38 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     await p.close();
   }
 
-  // ---------- 6. golf day + Sunday rest + shoulder check ----------
+  // ---------- 3b. an unrecorded past day counts as drinking ----------
+  {
+    const p = await open(browser, { now: "2026-11-07T22:00:00", seed: { "days/2026-11-05": { nodrink: true, habits: {} } } });
+    ok("11/6 left blank → counter restarts at 11/7 (day 1)", (await p.textContent("#soberCount")) === "1", await p.textContent("#soberCount"));
+    ok("today unrecorded is not counted as drinking yet", (await p.textContent("#soberToday")) === "오늘 기록 전", await p.textContent("#soberToday"));
+    await p.click("#prevBtn"); await settle(p, 200);
+    ok("blank past day explains it counts as drinking", await p.isVisible("text=기록 없음 → 마신 날로 셈"));
+    await p.click("#drink-ok"); await settle(p);
+    ok("marking 11/6 as kept restores day 5", (await p.textContent("#soberCount")) === "5", await p.textContent("#soberCount"));
+    ok("no page errors (drink rule)", p.errors.length === 0, p.errors.join(" | "));
+    await p.close();
+  }
+
+  // ---------- 5b. reorder exercises, remembered per plan ----------
+  {
+    const p = await open(browser, { hash: "#workout" });
+    await p.click("#start-ok"); await settle(p, 200);
+    const before = await p.$$eval(".ex .ex-name", (e) => e.map((x) => x.textContent));
+    ok("first exercise cannot move up", await p.isDisabled(".ex >> nth=0 >> [aria-label$='위로']"));
+    await p.click(".ex >> nth=0 >> [aria-label$='아래로']"); await settle(p);
+    const after = await p.$$eval(".ex .ex-name", (e) => e.map((x) => x.textContent));
+    ok("moving down swaps the first two exercises", after[0] === before[1] && after[1] === before[0], after.join(", "));
+    const cfg = await store(p, "config/exercises");
+    ok("order is remembered for the upper plan", cfg && cfg.order && cfg.order.upper && cfg.order.upper[1] === "chest_press", JSON.stringify(cfg));
+    const again = await p.evaluate(() => { startSession("upper", "ok"); return sess.entries.map((e) => e.ex); });
+    ok("a new upper session starts in the saved order", again[0] === "pulldown" && again[1] === "chest_press", again.join(","));
+    ok("leg day warm-up allows a light run", await p.evaluate(() => PLANS.lower.warm[0].startsWith("러닝 또는 사이클")));
+    ok("no page errors (reorder)", p.errors.length === 0, p.errors.join(" | "));
+    await p.close();
+  }
+
+  // ---------- 6. golf day + Sunday rest ----------
   {
     let p = await open(browser, { hash: "#workout", now: "2026-11-11T20:00:00" });
     await p.click("#start-ok"); await settle(p, 200);
@@ -219,13 +251,7 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     await p.close();
     p = await open(browser, { now: "2026-11-08T22:00:00" });
     ok("Sunday: 운동 auto-complete as rest day", (await p.getAttribute("#h-walk", "aria-checked")) === "true");
-    ok("Sunday: shoulder check visible", await p.isVisible("#shoulderPanel"));
-    await p.click("#shoulderQs .qrow >> nth=1 >> text=예"); await settle(p);
-    ok("night pain 'yes' shows the hospital advice", await p.isVisible("text=병원 재방문 기준에 해당합니다"));
-    ok("shoulder answer saved", (await store(p, "days/2026-11-08"))?.shoulder?.night === true);
-    await p.click("#nextBtn").catch(() => {});
-    await p.click("#prevBtn"); await settle(p, 200);
-    ok("Saturday: no shoulder check", !(await p.isVisible("#shoulderPanel")));
+    ok("Sunday: weekly shoulder check is gone", (await p.$("#shoulderPanel")) === null && !(await p.isVisible("text=주간 어깨 점검")));
     await p.close();
   }
 
