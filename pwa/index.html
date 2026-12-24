@@ -134,7 +134,6 @@ header { display: flex; flex-direction: column; gap: 10px; }
 .chip[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
 .chip.good[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .review { display: flex; flex-direction: column; gap: 8px; }
-.review details textarea { margin-top: 6px; }
 .energy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
 .eseg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .eseg button { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; height: 40px; font-family: var(--font-data); font-weight: 600; }
@@ -370,6 +369,7 @@ const lsDel = (k) => { try { localStorage.removeItem(k); } catch {} };
 const lsKeys = () => { try { return Object.keys(localStorage); } catch { return []; } };
 
 let db = null, loaded = false;
+let daysSeen = false, exCfgSeen = false; // 저장된 기록·종목 설정이 도착했는지. 도착 전에는 "기록 없음"을 판단하거나 설정을 덮어쓰지 않는다.
 let days = {}, sessions = {}, config = { ...DEFAULTS }, exCfg = {}, exOrder = {};
 let selKey = todayKey();
 const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "", energy: null });
@@ -423,6 +423,7 @@ function isDone(k, key) {
   if (key === "nodrink") return day.nodrink === true;
   return !!(day.habits && day.habits[key]);
 }
+const hasRecord = (k) => { const d = dayData(k); return !!d && (Object.values(d.habits || {}).some(Boolean) || d.nodrink != null || d.energy != null || !!(d.regret || d.improve || "").trim()); };
 const score = (k) => HABITS.reduce((s, h) => s + (isDone(k, h.key) ? 1 : 0), 0);
 const startKey = () => config.startDate || DEFAULTS.startDate;
 
@@ -431,7 +432,7 @@ function drankOn(k) {
   const day = dayData(k), t = todayKey();
   if (day && day.nodrink === false) return true;
   if (day && day.nodrink === true) return false;
-  return k >= startKey() && k < t;
+  return daysSeen && k >= startKey() && k < t;
 }
 function streakStart() {
   const t = todayKey(), base = config.soberSince || DEFAULTS.soberSince;
@@ -446,10 +447,11 @@ function soberState(k) {
 }
 function renderSober() {
   const t = todayKey(), since = streakStart();
-  if (!since) { $("soberCount").textContent = "0"; $("soberSince").textContent = "오늘 마셨다고 기록했어요. 내일 1일째부터 다시 셉니다."; }
+  if (!daysSeen) { $("soberCount").textContent = "—"; $("soberSince").textContent = "기록을 불러오는 중"; }
+  else if (!since) { $("soberCount").textContent = "0"; $("soberSince").textContent = "오늘 마셨다고 기록했어요. 내일 1일째부터 다시 셉니다."; }
   else { $("soberCount").textContent = String(diffDays(since, t) + 1); $("soberSince").textContent = `${labelOf(since)}부터`; }
   const tk = dayData(t);
-  $("soberToday").textContent = tk && tk.nodrink === true ? "오늘 지킴" : tk && tk.nodrink === false ? "" : "오늘 기록 전";
+  $("soberToday").textContent = tk && tk.nodrink === true ? "오늘 지킴" : !daysSeen || (tk && tk.nodrink === false) ? "" : "오늘 기록 전";
   const strip = $("strip"); strip.textContent = "";
   for (let i = 27; i >= 0; i--) {
     const k = addDays(t, -i), e = el("i"), s = soberState(k);
@@ -540,8 +542,8 @@ function reviewBlock(h) {
   const wrap = el("div", "row drink"); const on = isDone(selKey, "review"); wrap.setAttribute("aria-checked", String(on));
   const head = el("div", "drink-head"); habitHead(head, h, on); wrap.appendChild(head);
   const r = el("div", "review");
-  r.innerHTML = `<label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 12시·15시에만 확인"></textarea>
-    <details${draft.regret ? " open" : ""}><summary class="exnote">왜 그런지도 적기 (선택)</summary><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다" aria-label="오늘 후회한 일"></textarea></details>`;
+  r.innerHTML = `<label for="regret">오늘 후회한 일 하나 <span class="muted">(선택)</span></label><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다"></textarea>
+    <label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 12시·15시에만 확인"></textarea>`;
   wrap.appendChild(r);
   const a = r.querySelector("#regret"), b = r.querySelector("#improve");
   a.value = draft.regret || ""; b.value = draft.improve || "";
@@ -573,9 +575,9 @@ function renderHeat() {
   // 최근 4주(어제까지, 시작일 이후): 칸 달성률과 체크인한 날. 오늘은 아직 진행 중이라 뺀다.
   const from = addDays(t, -28) < startKey() ? startKey() : addDays(t, -28), n = diffDays(from, t);
   let done = 0, checked = 0;
-  for (let i = 0; i < n; i++) { const k = addDays(from, i); done += score(k); if (dayData(k)) checked++; }
+  for (let i = 0; i < n; i++) { const k = addDays(from, i); done += score(k); if (hasRecord(k)) checked++; }
   const pct = n ? Math.round((done / (n * HABITS.length)) * 100) : 0;
-  $("checkpoint").innerHTML = n
+  $("checkpoint").innerHTML = n && daysSeen
     ? `최근 ${n}일 · 달성률 <strong class="num">${pct}%</strong> · 체크인한 날 <strong class="num">${checked}/${n}</strong>`
     : "";
 }
@@ -627,7 +629,7 @@ const PLANS = {
 const BY_DOW = ["rest", "home_lower", "home_upper", "golf", "lower", "upper", "walk"];
 const COND = [["ok", "괜찮음"], ["sore", "어깨 불편함"], ["meds", "어깨 약 먹음"]]; // 예전 기록 표시용 (시작 시 어깨 질문은 2026-12-24에 뺌)
 const PICKS = ["golf", "home_upper", "home_lower", "upper", "lower"];
-const saveExCfg = () => queueSave("config/exercises", { overrides: exCfg, order: exOrder });
+const saveExCfg = () => { if (exCfgSeen) queueSave("config/exercises", { overrides: exCfg, order: exOrder }); };
 /* 사용자가 바꾼 종목 순서(계획별로 기억). 기억에 없는 종목은 원래 순서대로 뒤에 둔다. */
 function orderFor(planKey, list) {
   const o = exOrder[planKey] || [], pos = (x) => { const i = o.indexOf(x); return i < 0 ? 1e6 + list.indexOf(x) : i; };
@@ -720,6 +722,11 @@ function renderSession() {
   const h = el("h2", null, sess ? plan.name : `${WD[dow(selKey)]}요일 · ${plan.name}`);
   head.appendChild(h);
   if (sess && sess.imported) head.appendChild(el("span", "pill", "노트에서 가져옴"));
+  if (sess && !sess.imported && !sessionActive(sess) && !(sess.note || "").trim()) {
+    const back = el("button", "linkbtn", "다른 운동 고르기"); back.id = "repick";
+    back.addEventListener("click", () => { queueSave("sessions/" + selKey, { __delete: true }); delete sessions[selKey]; sess = null; renderAll(); });
+    head.appendChild(back);
+  }
   p.appendChild(head);
 
   if (!sess) {
@@ -776,7 +783,7 @@ function renderSession() {
   cw.appendChild(addC); p.appendChild(cw);
 
   const nl = el("label", "label", "메모"); nl.htmlFor = "sessNote";
-  const note = el("textarea"); note.id = "sessNote"; note.rows = 2; note.placeholder = "예: 오른쪽 어깨 체스트프레스 마지막 세트에서 살짝"; note.value = sess.note || "";
+  const note = el("textarea"); note.id = "sessNote"; note.rows = 2; note.placeholder = "예: 레그 컬은 drax 35kg이 적당"; note.value = sess.note || "";
   note.addEventListener("input", () => { sess.note = note.value; sessChanged(false); });
   p.append(nl, note);
 
@@ -794,7 +801,7 @@ function renderSession() {
 function golfBlock() {
   const g = sess.golf, w = el("div", "golf ex");
   const hd = el("div", "ex-head"); const t = el("div", "t");
-  t.append(el("div", "ex-name", "⛳ 골프 연습장"), el("div", "exnote", "레슨 20분 + 연습 40분 · 하프 스윙 위주, 숏아이언·웨지 중심 · 100개 이내 · 레슨 코치에게 어깨 상태 알리기"));
+  t.append(el("div", "ex-name", "⛳ 골프 연습장"), el("div", "exnote", "레슨 20분 + 연습 40분 · 하프 스윙 위주, 숏아이언·웨지 중심 · 100개 이내"));
   const done = el("button", "done", "✓"); done.setAttribute("aria-pressed", String(!!g.done)); done.setAttribute("aria-label", "골프 연습 완료");
   done.addEventListener("click", () => { g.done = !g.done; sessChanged(true); });
   hd.append(t, done); w.appendChild(hd);
@@ -805,7 +812,7 @@ function golfBlock() {
     f.append(i, el("span", null, unit)); l.appendChild(f); grid.appendChild(l);
   }
   w.appendChild(grid);
-  if (g.balls > 100) w.appendChild(el("div", "warn", "100개를 넘었어요. 어깨가 나을 때까지는 100개 이내로."));
+  if (g.balls > 100) w.appendChild(el("div", "warn", "100개를 넘었어요. 계획은 100개 이내입니다."));
   return w;
 }
 function exCard(e, idx) {
@@ -1012,11 +1019,12 @@ route(); renderAll();
   const slow = setTimeout(() => setStatus("기록을 아직 불러오지 못했어요. 신호가 약한 것 같습니다.", true), 10000);
   const editing = () => { const a = document.activeElement; return a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA"); };
   db.doc("config/main").onSnapshot((snap) => { if (snap.exists) { config = { ...DEFAULTS, ...snap.data() }; renderHabitStats(); } }, () => {});
-  db.doc("config/exercises").onSnapshot((snap) => { if (snap.exists) { exCfg = (snap.data().overrides) || {}; exOrder = (snap.data().order) || {}; if (!editing()) renderWorkout(); } }, () => {});
+  db.doc("config/exercises").onSnapshot((snap) => { if (snap.exists || !snap.metadata.fromCache) exCfgSeen = true; if (snap.exists) { exCfg = (snap.data().overrides) || {}; exOrder = (snap.data().order) || {}; if (!editing()) renderWorkout(); } }, () => {});
   let gotDays = false, gotSess = false;
   const ready = (meta) => { if (!meta.fromCache && gotDays && gotSess) { clearTimeout(slow); if (!loaded) { loaded = true; if (!pending.size) setStatus(""); } } };
   db.collection("days").onSnapshot((snap) => {
     days = {}; snap.docs.forEach((d) => { days[d.id] = d.data(); }); if (!snap.metadata.fromCache) gotDays = true;
+    if (gotDays || snap.docs.length) daysSeen = true;
     if (!pending.has("days/" + selKey) && !editing()) draft = clone(days[selKey] || emptyDay(selKey));
     ready(snap.metadata);
     if (editing()) renderHabitStats(); else renderHabits();

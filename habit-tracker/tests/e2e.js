@@ -136,7 +136,7 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     ok("sober counter shows day 4 on 11/6", (await p.textContent("#soberCount")) === "4", await p.textContent("#soberCount"));
     await p.click("#h-read"); await settle(p);
     ok("tapping 독서 writes days/2026-11-06", (await store(p, "days/2026-11-06"))?.habits?.read === true);
-    ok("회고 1줄: the optional 'why' box starts folded", !(await p.isVisible("#regret")));
+    ok("both review boxes are visible", (await p.isVisible("#regret")) && (await p.isVisible("#improve")));
     await p.type("#improve", "12시·15시에만 확인", { delay: 15 });
     await settle(p);
     const focused = await p.evaluate(() => document.activeElement && document.activeElement.id);
@@ -191,6 +191,26 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     const cp = await p.textContent("#checkpoint");
     ok("8-week panel shows recent rate and check-in days", /최근 2일 · 달성률 \d+% · 체크인한 날 1\/2/.test(cp), cp);
     ok("no page errors (energy)", p.errors.length === 0, p.errors.join(" | "));
+    await p.close();
+  }
+
+  // ---------- 3d. blank days, late data, early reorder, mis-tapped workout ----------
+  {
+    const p = await open(browser, { now: "2026-11-10T22:00:00", seed: { "config/exercises": { overrides: { leg_press: { step: 10, max: null } }, order: { lower: ["leg_ext"] } } } });
+    const cp = await p.textContent("#checkpoint");
+    await p.click("#prevBtn"); await settle(p, 200);
+    ok("just opening a blank day is not a check-in", cp.includes("0/5") && (await p.textContent("#checkpoint")) === cp, await p.textContent("#checkpoint"));
+    await p.click("#todayBtn");
+    await p.evaluate(() => { daysSeen = false; renderHabits(); });
+    ok("before records arrive no drinking day is claimed", (await p.textContent("#soberCount")) === "—" && (await p.$$("#strip .missing")).length === 0);
+    await p.evaluate(() => { daysSeen = true; exCfgSeen = false; location.hash = "#workout"; startSession("upper"); moveEntry(0, 1); }); await settle(p);
+    ok("reordering before settings arrive keeps saved settings", (await store(p, "config/exercises"))?.overrides?.leg_press?.step === 10);
+    await p.click("#repick"); await settle(p);
+    ok("a mis-tapped workout can be re-picked", (await p.isVisible("#pick-golf")) && (await store(p, "sessions/2026-11-10")) === undefined);
+    await p.click("#pick-home_upper"); await settle(p, 200);
+    await p.click(".ex >> nth=0 >> .set:not(.hdr) >> nth=0 >> .done"); await settle(p, 200);
+    ok("re-pick disappears once a set is done", !(await p.isVisible("#repick")));
+    ok("no page errors (3d)", p.errors.length === 0, p.errors.join(" | "));
     await p.close();
   }
 
