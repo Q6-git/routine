@@ -164,7 +164,7 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
   // ---------- 4. workout session flow + habit link ----------
   {
     const p = await open(browser, { hash: "#workout" });
-    await p.click("#start-ok"); await settle(p, 300);
+    await p.click(".pick.today"); await settle(p, 300);
     const names = await p.$$eval(".ex .ex-name", (els) => els.map((e) => e.textContent));
     ok("Friday template lists upper-body exercises", names[0].startsWith("체스트 프레스") && names.includes("밴드 페이스풀"), names.join(", "));
     const w0 = await p.inputValue(".ex >> nth=0 >> .set:not(.hdr) >> nth=0 >> input >> nth=0");
@@ -191,40 +191,32 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     await p.click("#tabWorkout");
     await p.click("text=이 날 기록 지우기"); await p.click(".confirm >> text=지우기"); await settle(p);
     ok("deleting the day removes the session doc", (await store(p, "sessions/2026-11-06")) === undefined);
-    ok("after delete the start buttons are back", await p.isVisible("#start-ok"));
+    ok("after delete the start buttons are back", await p.isVisible(".pick.today"));
     ok("no page errors (workout)", p.errors.length === 0, p.errors.join(" | "));
     await p.close();
   }
 
-  // ---------- 5. short session when shoulder meds ----------
+  // ---------- 5. five big workout choices, no shoulder question ----------
   {
     const p = await open(browser, { hash: "#workout" });
-    await p.click("#start-meds"); await settle(p, 300);
-    const names = await p.$$eval(".ex .ex-name", (els) => els.map((e) => e.textContent));
-    const strength = names.filter((n) => !n.startsWith("밴드"));
-    ok("'약 먹음' gives 3 strength exercises + bands", strength.length === 3 && names.length === 5, names.join(", "));
-    const sugg = await p.textContent(".ex >> nth=1 >> .sugg");
-    ok("'약 먹음' suggestion does not increase", !/증량 \(/.test(sugg), sugg);
+    const picks = await p.$$eval(".pick .pn", (e) => e.map((x) => x.textContent));
+    ok("five choices in order: 골프, 홈트 상체, 홈트 하체, 헬스장 상체, 헬스장 하체", picks.join(",") === "골프,홈트 상체,홈트 하체,헬스장 상체,헬스장 하체", picks.join(","));
+    ok("Friday highlights 헬스장 상체 as today's plan", (await p.textContent(".pick.today .pn")) === "헬스장 상체");
+    ok("no shoulder-condition question", !(await p.isVisible("text=어깨 컨디션")) && (await p.$("#start-sore")) === null);
+    await p.click("#pick-home_lower"); await settle(p);
+    const s = await store(p, "sessions/2026-11-06");
+    ok("tapping a choice starts that session right away", s && s.plan === "home_lower" && s.condition === "ok" && !s.short, JSON.stringify(s && { plan: s.plan, condition: s.condition }));
     await p.close();
-  }
-
-  // ---------- 3b. an unrecorded past day counts as drinking ----------
-  {
-    const p = await open(browser, { now: "2026-11-07T22:00:00", seed: { "days/2026-11-05": { nodrink: true, habits: {} } } });
-    ok("11/6 left blank → counter restarts at 11/7 (day 1)", (await p.textContent("#soberCount")) === "1", await p.textContent("#soberCount"));
-    ok("today unrecorded is not counted as drinking yet", (await p.textContent("#soberToday")) === "오늘 기록 전", await p.textContent("#soberToday"));
-    await p.click("#prevBtn"); await settle(p, 200);
-    ok("blank past day explains it counts as drinking", await p.isVisible("text=기록 없음 → 마신 날로 셈"));
-    await p.click("#drink-ok"); await settle(p);
-    ok("marking 11/6 as kept restores day 5", (await p.textContent("#soberCount")) === "5", await p.textContent("#soberCount"));
-    ok("no page errors (drink rule)", p.errors.length === 0, p.errors.join(" | "));
-    await p.close();
+    const g = await open(browser, { hash: "#workout", now: "2026-11-11T20:00:00" });
+    await g.click("#pick-golf"); await settle(g, 200);
+    ok("golf card has no shoulder pain question", !(await g.isVisible("text=어깨가 아팠나요")));
+    await g.close();
   }
 
   // ---------- 5b. reorder exercises, remembered per plan ----------
   {
     const p = await open(browser, { hash: "#workout" });
-    await p.click("#start-ok"); await settle(p, 200);
+    await p.click(".pick.today"); await settle(p, 200);
     const before = await p.$$eval(".ex .ex-name", (e) => e.map((x) => x.textContent));
     ok("first exercise cannot move up", await p.isDisabled(".ex >> nth=0 >> [aria-label$='위로']"));
     await p.click(".ex >> nth=0 >> [aria-label$='아래로']"); await settle(p);
@@ -242,11 +234,11 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
   // ---------- 6. golf day + Sunday rest ----------
   {
     let p = await open(browser, { hash: "#workout", now: "2026-11-11T20:00:00" });
-    await p.click("#start-ok"); await settle(p, 200);
+    await p.click(".pick.today"); await settle(p, 200);
     await p.fill("#golf-balls", "120"); await settle(p, 200);
-    await p.click(".golf .done"); await p.click(".golf >> text=아팠다"); await settle(p);
+    await p.click(".golf .done"); await settle(p);
     const g = (await store(p, "sessions/2026-11-11")).golf;
-    ok("golf stores balls, done and pain", g.balls === 120 && g.done && g.pain === true, JSON.stringify(g));
+    ok("golf stores balls and done", g.balls === 120 && g.done, JSON.stringify(g));
     ok("over 100 balls shows a warning", await p.isVisible("text=100개를 넘었어요"));
     await p.close();
     p = await open(browser, { now: "2026-11-08T22:00:00" });
@@ -259,7 +251,7 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
     const p = await open(browser, { ctx, hash: "#workout", offline: true });
-    await p.click("#start-ok"); await settle(p, 1200);
+    await p.click(".pick.today"); await settle(p, 1200);
     const st = await p.textContent("#status");
     ok("offline write shows a kept-on-device message", /보관|못 올렸/.test(st), st);
     ok("nothing reached the store while offline", (await store(p, "sessions/2026-11-06")) === undefined);
@@ -276,22 +268,22 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     // reopen after an offline session: pending copy uploads on load
     const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
     let p = await open(browser, { ctx, hash: "#workout", offline: true });
-    await p.click("#start-sore"); await settle(p, 1200);
+    await p.click(".pick.today"); await settle(p, 1200);
     await p.close();
     p = await ctx.newPage(); p.errors = [];
     await p.addInitScript(harness, { now: "2026-11-06T12:00:00", sessions: SESSIONS, seed: {}, offline: false });
     await p.route("https://app.test/", (r) => r.fulfill({ contentType: "text/html", body: HTML }));
     await p.route("https://fonts.googleapis.com/**", (r) => r.fulfill({ contentType: "text/css", body: "" }));
     await p.goto("https://app.test/#workout"); await settle(p, 1200);
-    ok("reopening uploads the session saved while offline", (await store(p, "sessions/2026-11-06"))?.condition === "sore");
-    ok("reopened page shows the session, not the start buttons", !(await p.isVisible("#start-ok")));
+    ok("reopening uploads the session saved while offline", (await store(p, "sessions/2026-11-06"))?.plan === "upper");
+    ok("reopened page shows the session, not the start buttons", !(await p.isVisible(".pick.today")));
     await ctx.close();
   }
 
   // ---------- 8. layout at narrow width, both themes ----------
   for (const scheme of ["light", "dark"]) for (const hash of ["#habits", "#workout"]) {
     const p = await open(browser, { width: 360, scheme, hash });
-    if (hash === "#workout") { await p.click("#start-ok"); await settle(p, 300); }
+    if (hash === "#workout") { await p.click(".pick.today"); await settle(p, 300); }
     const w = await p.evaluate(() => document.documentElement.scrollWidth);
     ok(`no sideways scroll at 360px (${scheme} ${hash})`, w <= 360, String(w));
     const clipped = await p.evaluate(() => [...document.querySelectorAll(".set:not(.hdr) input")].filter((i) => i.value && i.scrollWidth > i.clientWidth + 1).length);

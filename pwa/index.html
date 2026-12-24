@@ -136,9 +136,6 @@ header { display: flex; flex-direction: column; gap: 10px; }
 .review { display: flex; flex-direction: column; gap: 8px; }
 .review label { font-size: 0.85rem; font-weight: 600; }
 textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
-.qrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; font-size: 0.9rem; }
-.qrow .seg { grid-template-columns: auto auto; }
-.qrow .seg button { padding: 6px 12px; font-size: 0.85rem; }
 
 /* week + heat */
 .week { display: flex; flex-direction: column; gap: 8px; }
@@ -171,8 +168,13 @@ textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; borde
 .pill { font-size: 0.75rem; border-radius: 99px; padding: 2px 10px; background: var(--off); color: var(--muted); font-weight: 600; white-space: nowrap; }
 .pill.warnp { background: var(--warn-soft); color: var(--warn); }
 .pill.okp { background: var(--accent-soft); color: var(--accent); }
-.cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.cond button { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 6px; font-weight: 600; }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pick { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 14px 12px; min-height: 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
+.pick:first-child { grid-column: 1 / -1; }
+.pick .pn { font-weight: 700; font-size: 1rem; }
+.pick .pw { font-size: 0.75rem; color: var(--muted); }
+.pick.today { border: 2px solid var(--accent); background: var(--accent-soft); }
+.pick.today .pw { color: var(--accent); font-weight: 600; }
 .warm { display: flex; flex-direction: column; gap: 6px; }
 .tick { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); text-align: left; width: 100%; font-size: 0.9rem; }
 .tick .box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: var(--accent-fg); flex: none; }
@@ -581,18 +583,19 @@ const EX = {
 };
 const CARDIO_KINDS = ["러닝", "사이클(BikeErg)", "홈사이클", "경사 걷기", "산책", "수영"];
 const PLANS = {
-  home_lower: { name: "홈 하체", where: "집", ex: ["bw_squat", "calf_raise", "leg_raise", "crunch"], cardio: [{ kind: "홈사이클", min: 20 }] },
-  home_upper: { name: "홈 상체", where: "집", ex: ["pushup", "chinup", "band_er", "face_pull"] },
-  golf: { name: "골프 연습장 + 러닝", where: "연습장 · 헬스장", golf: true, warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
-  lower: { name: "헬스장 하체", where: "회사 헬스장", warm: ["러닝 또는 사이클 10분 (가볍게, 대화 가능한 속도)", "스트레칭 (부위당 30초 이내)"], ex: ["rdl", "leg_press", "leg_ext", "leg_curl", "hip_add"], cardio: [{ kind: "사이클(BikeErg)", min: 30 }] },
-  upper: { name: "헬스장 상체", where: "회사 헬스장", warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], ex: ["chest_press", "pulldown", "row", "rear_delt", "band_er", "face_pull"], extra: ["arm_curl", "arm_ext"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
+  home_lower: { name: "홈트 하체", where: "집", ex: ["bw_squat", "calf_raise", "leg_raise", "crunch"], cardio: [{ kind: "홈사이클", min: 20 }] },
+  home_upper: { name: "홈트 상체", where: "집", ex: ["pushup", "chinup", "band_er", "face_pull"] },
+  golf: { name: "골프", where: "연습장 · 헬스장", golf: true, warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
+  lower: { name: "헬스장 하체", where: "헬스장", warm: ["러닝 또는 사이클 10분 (가볍게, 대화 가능한 속도)", "스트레칭 (부위당 30초 이내)"], ex: ["rdl", "leg_press", "leg_ext", "leg_curl", "hip_add"], cardio: [{ kind: "사이클(BikeErg)", min: 30 }] },
+  upper: { name: "헬스장 상체", where: "헬스장", warm: ["러닝 10분", "스트레칭 (부위당 30초 이내)"], ex: ["chest_press", "pulldown", "row", "rear_delt", "band_er", "face_pull"], extra: ["arm_curl", "arm_ext"], cardio: [{ kind: "러닝", min: 35, km: 5 }] },
   walk: { name: "산책", where: "밖", cardio: [{ kind: "산책", min: 30 }] },
   rest: { name: "휴식", rest: true },
   cardio: { name: "유산소", where: "" },
   home: { name: "홈트", where: "집" },
 };
 const BY_DOW = ["rest", "home_lower", "home_upper", "golf", "lower", "upper", "walk"];
-const COND = [["ok", "괜찮음"], ["sore", "어깨 불편함"], ["meds", "어깨 약 먹음"]];
+const COND = [["ok", "괜찮음"], ["sore", "어깨 불편함"], ["meds", "어깨 약 먹음"]]; // 예전 기록 표시용 (시작 시 어깨 질문은 2026-12-24에 뺌)
+const PICKS = ["golf", "home_upper", "home_lower", "upper", "lower"];
 const saveExCfg = () => queueSave("config/exercises", { overrides: exCfg, order: exOrder });
 /* 사용자가 바꾼 종목 순서(계획별로 기억). 기억에 없는 종목은 원래 순서대로 뒤에 둔다. */
 function orderFor(planKey, list) {
@@ -663,7 +666,7 @@ function newEntry(exId, condition, short) {
   const s = suggest(exId, selKey, condition), n = short ? 3 : s.sets || 3;
   return { ex: exId, sets: Array.from({ length: n }, () => ({ w: s.w ?? null, r: s.r ?? null, rir: null, done: false })) };
 }
-function startSession(planKey, condition) {
+function startSession(planKey, condition = "ok") {
   const p = PLANS[planKey] || PLANS.home, short = condition !== "ok";
   let list = p.ex || [];
   if (short && list.length) { const strength = list.filter((x) => exInfo(x).cat !== "rehab"); list = [...strength.slice(0, 3), ...list.filter((x) => exInfo(x).cat === "rehab")]; }
@@ -672,7 +675,7 @@ function startSession(planKey, condition) {
     date: selKey, plan: planKey, condition, short, warm: (p.warm || []).map(() => false),
     entries: list.map((x) => newEntry(x, condition, short)),
     cardio: (p.cardio || []).map((c) => ({ kind: c.kind, min: c.min, km: c.km ?? null, done: false })),
-    golf: p.golf ? { done: false, lesson: 20, practice: 40, balls: null, pain: null } : null,
+    golf: p.golf ? { done: false, lesson: 20, practice: 40, balls: null } : null,
     note: "",
   };
   sessChanged(true);
@@ -685,8 +688,7 @@ function renderSession() {
   const head = el("div", "plan-head");
   const h = el("h2", null, sess ? plan.name : `${WD[dow(selKey)]}요일 · ${plan.name}`);
   head.appendChild(h);
-  if (sess && sess.condition) { const c = COND.find((x) => x[0] === sess.condition); head.appendChild(el("span", "pill " + (sess.condition === "ok" ? "okp" : "warnp"), c ? c[1] + (sess.short ? " · 짧은 세션" : "") : "")); }
-  else if (sess && sess.imported) head.appendChild(el("span", "pill", "노트에서 가져옴"));
+  if (sess && sess.imported) head.appendChild(el("span", "pill", "노트에서 가져옴"));
   p.appendChild(head);
 
   if (!sess) {
@@ -696,20 +698,15 @@ function renderSession() {
       const preview = [...(plan.ex || []).map((x) => exInfo(x).ko), ...(plan.golf ? ["골프 레슨 20분 + 연습 40분"] : []), ...(plan.cardio || []).map((c) => c.kind + (c.km ? ` ${c.km}km` : ` ${c.min}분`))];
       p.appendChild(el("p", "muted", `${plan.where ? plan.where + " · " : ""}${preview.join(" → ")}`));
     }
-    const pick = el("div", "addrow");
-    const sel = el("select"); sel.id = "planPick"; sel.setAttribute("aria-label", "다른 운동으로 바꾸기");
-    for (const k of ["home_lower", "home_upper", "golf", "lower", "upper", "walk"]) { const o = el("option", null, PLANS[k].name); o.value = k; if (k === planKey) o.selected = true; sel.appendChild(o); }
-    if (plan.rest) { const o = el("option", null, "운동 고르기"); o.value = ""; o.selected = true; sel.prepend(o); }
-    pick.appendChild(sel); p.appendChild(pick);
-    p.appendChild(el("span", "label", "시작하기 — 오늘 어깨 컨디션은?"));
-    const cond = el("div", "cond");
-    for (const [k, txt] of COND) {
-      const b = el("button", null, txt); b.id = "start-" + k;
-      b.addEventListener("click", () => { const v = $("planPick").value; if (!v) { setStatus("운동 종류를 먼저 고르세요", true); return; } startSession(v, k); });
-      cond.appendChild(b);
+    p.appendChild(el("span", "label", "운동 고르기 · 누르면 바로 시작"));
+    const picks = el("div", "picks");
+    for (const k of PICKS) {
+      const pl = PLANS[k], b = el("button", "pick" + (k === planKey ? " today" : "")); b.id = "pick-" + k;
+      b.append(el("span", "pn", pl.name), el("span", "pw", k === planKey ? "오늘 계획" : pl.where || ""));
+      b.addEventListener("click", () => startSession(k));
+      picks.appendChild(b);
     }
-    p.appendChild(cond);
-    p.appendChild(el("p", "muted", "‘불편함’이나 ‘약 먹음’을 고르면 필수 3종목만 깔고, 무게는 올리지 않습니다."));
+    p.appendChild(picks);
     return;
   }
 
@@ -778,14 +775,6 @@ function golfBlock() {
   }
   w.appendChild(grid);
   if (g.balls > 100) w.appendChild(el("div", "warn", "100개를 넘었어요. 어깨가 나을 때까지는 100개 이내로."));
-  const q = el("div", "qrow"); q.appendChild(el("span", null, "스윙 중 어깨가 아팠나요?"));
-  const seg = el("div", "seg");
-  for (const [val, txt, cls] of [[true, "아팠다", "no"], [false, "괜찮았다", "ok"]]) {
-    const b = el("button", cls, txt); b.setAttribute("aria-pressed", String(g.pain === val));
-    b.addEventListener("click", () => { g.pain = g.pain === val ? null : val; sessChanged(true); });
-    seg.appendChild(b);
-  }
-  q.appendChild(seg); w.appendChild(q);
   return w;
 }
 function exCard(e, idx) {
@@ -902,9 +891,7 @@ function renderLoad() {
   if (lastUpper != null && lastUpper >= 7) warns.push(`상체를 ${lastUpper}일째 안 했어요.`);
   if (restrictedDone.length) warns.push(`이번 주에 어깨 중단 종목을 했어요: ${[...new Set(restrictedDone)].join(", ")}`);
   const shortOnes = wk.filter((k) => ["upper", "lower"].includes(all[k].plan) && all[k].condition === "ok" && sessionActive(all[k]) && (all[k].entries || []).filter((e) => exInfo(e.ex).cat !== "rehab" && (e.sets || []).some((s) => s.done)).length <= 2 && k < t);
-  if (shortOnes.length) warns.push(`종목 2개 이하로 끝난 세션: ${shortOnes.map(shortLabel).join(", ")} — 컨디션이 안 좋은 날엔 시작할 때 ‘불편함’을 고르면 짧은 세션으로 계획됩니다.`);
-  const painDays = Object.keys(all).filter((k) => k > addDays(t, -28) && all[k].golf && all[k].golf.pain === true);
-  if (painDays.length >= 2) warns.push(`최근 4주 골프 중 어깨 통증 ${painDays.length}회. 하프 스윙을 지키고, 계속되면 진료 때 함께 말씀하세요.`);
+  if (shortOnes.length) warns.push(`종목 2개 이하로 끝난 세션: ${shortOnes.map(shortLabel).join(", ")} — 컨디션이 안 좋은 날엔 종목을 빼고 무게를 유지하세요.`);
   for (const w of warns) box.appendChild(el("div", "warn", w));
   if (!warns.length && loaded) box.appendChild(el("p", "muted", "경고 없음. 이번 주 계획대로 가고 있습니다."));
 }
@@ -927,9 +914,9 @@ function exportMarkdown() {
   const lines = [`# 운동 기록 (${from} ~ ${t})`, "", "> 표기: `종목 무게kg × 횟수 (RIR)`", ""];
   for (const k of Object.keys(all).filter((x) => x >= from && x <= t).sort()) {
     const s = all[k]; if (!sessionActive(s)) continue;
-    const cond = s.condition && s.condition !== "ok" ? ` — ${COND.find((c) => c[0] === s.condition)[1]}` : "";
+    const cond = s.condition && s.condition !== "ok" && COND.find((c) => c[0] === s.condition) ? ` — ${COND.find((c) => c[0] === s.condition)[1]}` : "";
     lines.push(`## ${k} (${(PLANS[s.plan] || PLANS.home).name})${cond}${s.short ? " · 짧은 세션" : ""}`);
-    if (s.golf && s.golf.done) lines.push(`- 골프 레슨 ${s.golf.lesson ?? "?"}분 / 연습 ${s.golf.practice ?? "?"}분 / ${s.golf.balls ?? "?"}개 / 어깨 통증 ${s.golf.pain === true ? "있음" : s.golf.pain === false ? "없음" : "미기록"}`);
+    if (s.golf && s.golf.done) lines.push(`- 골프 레슨 ${s.golf.lesson ?? "?"}분 / 연습 ${s.golf.practice ?? "?"}분 / ${s.golf.balls ?? "?"}개`);
     for (const e of s.entries || []) {
       const sets = (e.sets || []).filter((x) => x.done); if (!sets.length) continue;
       lines.push(`- ${exInfo(e.ex).en} ${sets.map((x) => (x.w != null ? fmtW(x.w) + "×" : "") + x.r + (x.rir && x.rir !== "-" ? `(${x.rir})` : "")).join(", ")}`);
