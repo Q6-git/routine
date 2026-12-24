@@ -118,6 +118,12 @@ header { display: flex; flex-direction: column; gap: 10px; }
 .chip[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
 .chip.good[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .review { display: flex; flex-direction: column; gap: 8px; }
+.review details textarea { margin-top: 6px; }
+.energy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.eseg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.eseg button { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; height: 40px; font-family: var(--font-data); font-weight: 600; }
+.eseg button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.ehint { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
 .review label { font-size: 0.85rem; font-weight: 600; }
 textarea { width: 100%; min-height: 56px; resize: vertical; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 
@@ -312,7 +318,7 @@ const HABITS = [
   { key: "read",    name: "독서 1쪽", min: "한 쪽이면 충분", when: "언제든" },
   { key: "walk",    name: "움직이기 10분", min: "운동 일정 무엇이든 · 일요일은 휴식", when: "언제든" },
   { key: "nodrink", name: "혼술 0잔", min: "체크 안 하면 마신 날로 셈", when: "저녁" },
-  { key: "review",  name: "회고 2줄", min: "후회 1줄 + 개선 1줄", when: "저녁" },
+  { key: "review",  name: "회고 1줄", min: "내일 하나 바꿀 것", when: "저녁" },
 ];
 const CAUSES = ["주가", "스트레스", "피곤", "습관적", "기타"];
 const DEFAULTS = { startDate: "2026-11-05", soberSince: "2026-11-03", ifThen: "0.00 한 캔 마신다" };
@@ -339,7 +345,7 @@ const lsKeys = () => { try { return Object.keys(localStorage); } catch { return 
 let db = null, loaded = false;
 let days = {}, sessions = {}, config = { ...DEFAULTS }, exCfg = {}, exOrder = {};
 let selKey = todayKey();
-const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "" });
+const emptyDay = (k) => ({ date: k, habits: {}, nodrink: null, cause: null, regret: "", improve: "", energy: null });
 let draft = emptyDay(selKey);     // habits doc for selKey
 let sess = null;                  // session doc for selKey (or null)
 let view = "habits";
@@ -386,7 +392,7 @@ function isDone(k, key) {
   const day = dayData(k);
   if (key === "walk") return !!walkSource(k) || !!(day && day.habits && day.habits.walk);
   if (!day) return false;
-  if (key === "review") return !!(day.regret && day.regret.trim() && day.improve && day.improve.trim());
+  if (key === "review") return !!(day.improve && day.improve.trim());
   if (key === "nodrink") return day.nodrink === true;
   return !!(day.habits && day.habits[key]);
 }
@@ -430,6 +436,15 @@ function renderSober() {
 function renderWarnings() {
   const box = $("warnings"); box.textContent = "";
   const t = todayKey(), y1 = addDays(t, -1), y2 = addDays(t, -2);
+  if (loaded && selKey === t && y1 >= startKey()) {
+    const yd = dayData(y1);
+    if (!yd || yd.nodrink == null) {
+      const div = el("div", "warn"), go = el("button", "linkbtn", "어제 기록하기"); go.id = "gotoYesterday";
+      go.addEventListener("click", () => goTo(y1));
+      div.append(el("strong", null, "어제 혼술 기록이 없어요 · "), "지금은 마신 날로 셉니다. 안 마셨다면 ", go);
+      box.appendChild(div);
+    }
+  }
   if (!loaded || y2 < startKey()) return;
   const missed = HABITS.filter((h) => h.key !== "nodrink" && !isDone(y1, h.key) && !isDone(y2, h.key));
   if (!missed.length) return;
@@ -440,6 +455,19 @@ function renderWarnings() {
 function habitHead(wrap, h, on, sub) {
   wrap.innerHTML = `<span class="box">${on ? "✓" : ""}</span><span class="txt"><span class="name"></span><span class="min"></span></span><span class="when"></span>`;
   wrap.querySelector(".name").textContent = h.name; wrap.querySelector(".min").textContent = sub || h.min; wrap.querySelector(".when").textContent = h.when;
+}
+/* 『더 시스템』의 핵심 지표: 개인 에너지. 칸 점수에는 넣지 않고, 주간 리뷰가 혼술·운동과의 관계를 본다. */
+function energyRow() {
+  const wrap = el("div", "energy");
+  wrap.appendChild(el("span", "label", "오늘 에너지"));
+  const seg = el("div", "eseg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "오늘 에너지 1~5");
+  for (let v = 1; v <= 5; v++) {
+    const b = el("button", null, String(v)); b.id = "energy-" + v; b.setAttribute("aria-pressed", String(draft.energy === v));
+    b.addEventListener("click", () => { draft.energy = draft.energy === v ? null : v; dayChanged(); });
+    seg.appendChild(b);
+  }
+  wrap.append(seg, el("span", "ehint", "1 바닥 · 3 보통 · 5 가득"));
+  return wrap;
 }
 function renderChecklist() {
   const list = $("checklist"); list.textContent = "";
@@ -457,6 +485,7 @@ function renderChecklist() {
     });
     list.appendChild(b);
   }
+  list.appendChild(energyRow());
 }
 function drinkRow(h) {
   const wrap = el("div", "row drink"); wrap.setAttribute("aria-checked", String(draft.nodrink === true));
@@ -484,8 +513,8 @@ function reviewBlock(h) {
   const wrap = el("div", "row drink"); const on = isDone(selKey, "review"); wrap.setAttribute("aria-checked", String(on));
   const head = el("div", "drink-head"); habitHead(head, h, on); wrap.appendChild(head);
   const r = el("div", "review");
-  r.innerHTML = `<label for="regret">오늘 후회한 일 하나</label><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다"></textarea>
-    <label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 12시·15시에만 확인"></textarea>`;
+  r.innerHTML = `<label for="improve">내일은 이렇게 바꾼다</label><textarea id="improve" rows="2" placeholder="예: 장중에는 12시·15시에만 확인"></textarea>
+    <details${draft.regret ? " open" : ""}><summary class="exnote">왜 그런지도 적기 (선택)</summary><textarea id="regret" rows="2" placeholder="예: 점심 후 주식 앱을 30분 넘게 봤다" aria-label="오늘 후회한 일"></textarea></details>`;
   wrap.appendChild(r);
   const a = r.querySelector("#regret"), b = r.querySelector("#improve");
   a.value = draft.regret || ""; b.value = draft.improve || "";
@@ -514,12 +543,14 @@ function renderHeat() {
     if (k === selKey) e.classList.add("sel");
     heat.appendChild(e);
   }
-  const s0 = startKey(), cp = addDays(s0, 14), n = Math.max(1, Math.min(diffDays(s0, t) + 1, 14));
-  let done = 0; for (let i = 0; i < n; i++) done += score(addDays(s0, i));
-  const pct = Math.round((done / (n * 6)) * 100);
-  $("checkpoint").innerHTML = t < cp
-    ? `1단계 점검 <strong class="num">${labelOf(cp)}</strong> · 지금까지 전체 달성률 <strong class="num">${pct}%</strong> (기준 60%)`
-    : `1단계 점검 결과: 첫 2주 전체 달성률 <strong class="num">${pct}%</strong> — ${pct >= 60 ? "6칸 유지" : "아침 루틴·혼술·회고 3칸으로 줄이기"}`;
+  // 최근 4주(어제까지, 시작일 이후): 칸 달성률과 체크인한 날. 오늘은 아직 진행 중이라 뺀다.
+  const from = addDays(t, -28) < startKey() ? startKey() : addDays(t, -28), n = diffDays(from, t);
+  let done = 0, checked = 0;
+  for (let i = 0; i < n; i++) { const k = addDays(from, i); done += score(k); if (dayData(k)) checked++; }
+  const pct = n ? Math.round((done / (n * HABITS.length)) * 100) : 0;
+  $("checkpoint").innerHTML = n
+    ? `최근 ${n}일 · 달성률 <strong class="num">${pct}%</strong> · 체크인한 날 <strong class="num">${checked}/${n}</strong>`
+    : "";
 }
 function renderHabitStats() { renderSober(); renderWarnings(); renderWeek(); renderHeat(); }
 function renderHabits() { renderChecklist(); renderHabitStats(); }

@@ -136,13 +136,14 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     ok("sober counter shows day 4 on 11/6", (await p.textContent("#soberCount")) === "4", await p.textContent("#soberCount"));
     await p.click("#h-read"); await settle(p);
     ok("tapping 독서 writes days/2026-11-06", (await store(p, "days/2026-11-06"))?.habits?.read === true);
-    await p.fill("#regret", "점심 후 주식 앱 30분"); await p.type("#improve", "12시·15시에만 확인", { delay: 15 });
+    ok("회고 1줄: the optional 'why' box starts folded", !(await p.isVisible("#regret")));
+    await p.type("#improve", "12시·15시에만 확인", { delay: 15 });
     await settle(p);
     const focused = await p.evaluate(() => document.activeElement && document.activeElement.id);
     ok("typing the review keeps focus in the box", focused === "improve", focused);
     const d = await store(p, "days/2026-11-06");
-    ok("review text saved", d && d.regret === "점심 후 주식 앱 30분" && d.improve === "12시·15시에만 확인", JSON.stringify(d));
-    ok("저녁 회고 auto-checks when both lines are filled", (await p.getAttribute("#checklist .row.drink >> nth=1", "aria-checked")) === "true");
+    ok("review text saved", d && d.improve === "12시·15시에만 확인", JSON.stringify(d));
+    ok("회고 1줄 auto-checks with just the one line", (await p.getAttribute("#checklist .row.drink >> nth=1", "aria-checked")) === "true");
     await p.click("#drink-no"); await settle(p, 200);
     await p.click("text=주가"); await settle(p);
     const d2 = await store(p, "days/2026-11-06");
@@ -157,8 +158,40 @@ const store = (p, key) => p.evaluate((k) => window.__store[k], key);
     await p.route("https://fonts.googleapis.com/**", (r) => r.fulfill({ contentType: "text/css", body: "" }));
     await p.goto("https://app.test/"); await settle(p, 400);
     ok("after reload the 독서 box is still checked", (await p.getAttribute("#h-read", "aria-checked")) === "true");
-    ok("after reload the review text is back", (await p.inputValue("#regret")) === "점심 후 주식 앱 30분");
+    ok("after reload the review text is back", (await p.inputValue("#improve")) === "12시·15시에만 확인");
     await ctx.close();
+  }
+
+  // ---------- 3b. an unrecorded past day counts as drinking ----------
+  {
+    const p = await open(browser, { now: "2026-11-07T22:00:00", seed: { "days/2026-11-05": { nodrink: true, habits: {} } } });
+    ok("11/6 left blank → counter restarts at 11/7 (day 1)", (await p.textContent("#soberCount")) === "1", await p.textContent("#soberCount"));
+    ok("today unrecorded is not counted as drinking yet", (await p.textContent("#soberToday")) === "오늘 기록 전", await p.textContent("#soberToday"));
+    await p.click("#prevBtn"); await settle(p, 200);
+    ok("blank past day explains it counts as drinking", await p.isVisible("text=기록 없음 → 마신 날로 셈"));
+    await p.click("#drink-ok"); await settle(p);
+    ok("marking 11/6 as kept restores day 5", (await p.textContent("#soberCount")) === "5", await p.textContent("#soberCount"));
+    await p.click("#todayBtn"); await settle(p, 200);
+    ok("yesterday recorded → no missing-record banner", !(await p.isVisible("#gotoYesterday")));
+    ok("no page errors (drink rule)", p.errors.length === 0, p.errors.join(" | "));
+    await p.close();
+  }
+
+
+  // ---------- 3c. yesterday banner, energy, 4-week figure ----------
+  {
+    const p = await open(browser, { now: "2026-11-07T22:00:00", seed: { "days/2026-11-05": { nodrink: true, habits: {} } } });
+    ok("yesterday without a drink record shows a banner", await p.isVisible("#gotoYesterday"));
+    await p.click("#gotoYesterday"); await settle(p, 200);
+    ok("banner button opens yesterday", (await p.textContent("#dateLabel")).includes("11월 6일"));
+    await p.click("#todayBtn"); await settle(p, 200);
+    await p.click("#energy-4"); await settle(p);
+    ok("energy 1~5 saved on the day", (await store(p, "days/2026-11-07"))?.energy === 4);
+    ok("energy does not change the box score", await p.evaluate(() => score("2026-11-07")) === 0);
+    const cp = await p.textContent("#checkpoint");
+    ok("8-week panel shows recent rate and check-in days", /최근 2일 · 달성률 \d+% · 체크인한 날 1\/2/.test(cp), cp);
+    ok("no page errors (energy)", p.errors.length === 0, p.errors.join(" | "));
+    await p.close();
   }
 
   // ---------- 4. workout session flow + habit link ----------
